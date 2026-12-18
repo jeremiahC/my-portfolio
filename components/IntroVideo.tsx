@@ -1,14 +1,18 @@
 "use client";
 
+import Image from "next/image";
 import { useRef } from "react";
 import { site } from "@/content/site";
 import { PlayIcon } from "./icons";
 
-/** Round paper play button that opens the intro video. No autoplay with sound. */
+/**
+ * The intro video as a framed 16:9 still with a round paper play button
+ * (rules 7b). Opens a dialog with controls; no autoplay with sound.
+ */
 export function IntroVideo() {
   const dialog = useRef<HTMLDialogElement>(null);
   const video = useRef<HTMLVideoElement>(null);
-  const { video: src, captions, still, videoLabel } = site.hero;
+  const { video: src, captions, still, videoLabel, videoLength } = site.hero;
 
   const close = () => {
     video.current?.pause();
@@ -16,16 +20,31 @@ export function IntroVideo() {
   };
 
   return (
-    <div className="play">
-      <button
-        type="button"
-        aria-label={src ? "Play intro video" : "Play intro video (placeholder)"}
-        aria-haspopup="dialog"
-        onClick={() => dialog.current?.showModal()}
-      >
-        <PlayIcon />
-      </button>
-      <span className="play__caption">{videoLabel}</span>
+    <figure className="video-frame">
+      {still ? (
+        <Image
+          className="video-frame__still"
+          src={still}
+          alt="Jeremiah at his desk, a still from his intro video"
+          fill
+          priority
+          sizes="(max-width: 860px) 100vw, 60vw"
+        />
+      ) : (
+        <span className="video-frame__tag">[Placeholder: still from your intro video]</span>
+      )}
+      <div className="play">
+        <button
+          type="button"
+          aria-label={src ? "Play intro video" : "Play intro video (placeholder)"}
+          aria-haspopup="dialog"
+          onClick={() => dialog.current?.showModal()}
+        >
+          <PlayIcon />
+        </button>
+        <span className="play__caption">{videoLabel}</span>
+        <span className="play__time">00:00 / {videoLength}</span>
+      </div>
 
       <dialog
         ref={dialog}
@@ -51,6 +70,6 @@ export function IntroVideo() {
           </button>
         </div>
       </dialog>
-    </div>
+    </figure>
   );
 }

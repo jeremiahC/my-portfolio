@@ -78,4 +78,20 @@ export function QuizMock() {
   );
 }
 
+/** Desktop screen with a phone overlapping its lower right corner (rules 7b). */
+export function BookingPair() {
+  return (
+    <div className="device-pair" aria-hidden="true">
+      <BookingMock />
+      <div className="device-pair__phone">
+        <i className="c1" />
+        <i />
+        <i className="c2" />
+        <i />
+        <i className="c1" />
+      </div>
+    </div>
+  );
+}
+
 export const mockups = { bookings: BookingMock, hr: HrMock, english: QuizMock } as const;

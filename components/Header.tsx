@@ -1,6 +1,3 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import { site } from "@/content/site";
 
 const nav = [
@@ -10,27 +7,10 @@ const nav = [
   { href: "#faq", label: "FAQ" },
 ];
 
-/** Paper type over the hero; becomes the sticky paper bar once past it (rules 7b). */
+/** Sticky paper bar with a hairline from the first screen (rules 7b). */
 export function Header() {
-  const [solid, setSolid] = useState(false);
-
-  useEffect(() => {
-    const hero = document.getElementById("hero");
-    const update = () => {
-      if (!hero) return setSolid(true);
-      setSolid(hero.getBoundingClientRect().bottom <= 72 + 8);
-    };
-    update();
-    addEventListener("scroll", update, { passive: true });
-    addEventListener("resize", update);
-    return () => {
-      removeEventListener("scroll", update);
-      removeEventListener("resize", update);
-    };
-  }, []);
-
   return (
-    <header className={`site-header${solid ? " is-solid" : ""}`}>
+    <header className="site-header">
       <div className="wrap">
         <a className="wordmark" href="#top">
           <b>{site.name}</b>

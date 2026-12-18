@@ -32,6 +32,7 @@ export const site = {
     video: "", // e.g. "/intro.mp4"
     captions: "", // e.g. "/intro.en.vtt"
     videoLabel: "Meet me in 75 seconds",
+    videoLength: "01:15", // [update to the real length]
   },
 
   /** Portrait for the About section, 4:5, natural light. */
@@ -42,6 +43,7 @@ export const site = {
 };
 
 export const hero = {
+  kicker: "Jeremiah Caballero · Full-stack developer and filmmaker",
   // Emphasis words are wrapped in *asterisks* and rendered as accent italics.
   headline:
     "I build websites and business apps that bring you *customers* and save your team *hours every week*.",
@@ -103,18 +105,27 @@ export const work = {
       meta: "Business app · Next.js, NestJS, PostgreSQL",
       result: "Result: [add real result, for example hours saved per week]",
       featured: true,
+      tag: "Featured",
+      short: "Booking app",
+      stripMeta: "Business app · [placeholder]",
     },
     {
       id: "hr",
       title: "HR system for a growing team",
       meta: "Business app · HR",
       result: "Result: [add real result]",
+      tag: "[year]",
+      short: "HR system",
+      stripMeta: "Business app · [placeholder]",
     },
     {
       id: "english",
       title: "English learning app",
       meta: "Web app · Education",
       result: "Result: [add real result]",
+      tag: "[year]",
+      short: "English learning app",
+      stripMeta: "Web app · [placeholder]",
     },
   ],
 };
@@ -187,11 +198,15 @@ export const faq = {
   ],
 };
 
+export const offer = {
+  label: "Direct clients",
+  headline: "Work with me directly and save *15%* for your first 3 months.",
+  note: "[Draft offer, check before launch]",
+};
+
 export const closing = {
   headline: "Have an idea or a slow website? *Let's talk.*",
   lead: "Book a free 20-minute call, or tell me what you need and I'll reply within one business day.",
-  offer:
-    "Work with me directly and save 15% for your first 3 months. [Draft offer]",
   bookingPlaceholder:
     "[Placeholder: your Cal.com or Calendly booking calendar goes here.]",
 };

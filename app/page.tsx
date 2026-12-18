@@ -5,7 +5,8 @@ import { Emphasis } from "@/components/Emphasis";
 import { Header } from "@/components/Header";
 import { ArrowIcon } from "@/components/icons";
 import { IntroVideo } from "@/components/IntroVideo";
-import { mockups } from "@/components/Mockups";
+import { BookingPair, mockups } from "@/components/Mockups";
+import { Reveal } from "@/components/Reveal";
 import {
   about,
   carePlan,
@@ -13,6 +14,7 @@ import {
   faq,
   hero,
   ledger,
+  offer,
   services,
   site,
   steps,
@@ -42,36 +44,45 @@ export default function Home() {
       <main id="main">
         <span id="top" />
 
-        {/* Hero: full bleed, ~88% height, one still, text bottom-left (rules 7b) */}
+        {/* Hero: light paper, bold headline first, framed video still (rules 7b) */}
         <section className="hero" id="hero" aria-labelledby="hero-title">
-          {site.hero.still ? (
-            <Image
-              className="hero__still"
-              src={site.hero.still}
-              alt="Jeremiah at his desk, a still from his intro video"
-              fill
-              priority
-              sizes="100vw"
-            />
-          ) : (
-            <span className="hero__tag">[Placeholder: still from your intro video]</span>
-          )}
-          <div className="wrap hero__inner">
-            <div className="hero__copy">
-              <h1 id="hero-title">
-                <Emphasis text={hero.headline} />
-              </h1>
-              <p className="hero__lead">{hero.lead}</p>
-              <div className="hero__ctas on-ink">
-                <a className="btn btn--light" href={bookHref} {...bookProps}>
-                  Book a free 20-minute call <span aria-hidden="true">{bookExternal ? "↗" : "→"}</span>
-                </a>
-                <a className="text-link" href="#work">
-                  See my work
-                </a>
+          <div className="wrap">
+            <p className="hero__kicker">{hero.kicker}</p>
+            <h1 id="hero-title">
+              <Emphasis text={hero.headline} />
+            </h1>
+            <div className="hero__grid">
+              <div>
+                <p className="hero__lead">{hero.lead}</p>
+                <div className="hero__ctas">
+                  <a className="btn" href={bookHref} {...bookProps}>
+                    Book a free 20-minute call <span className="arrow" aria-hidden="true">{bookExternal ? "↗" : "→"}</span>
+                  </a>
+                  <a className="text-link" href="#work">
+                    See my work
+                  </a>
+                </div>
               </div>
+              <IntroVideo />
             </div>
-            <IntroVideo />
+          </div>
+        </section>
+
+        {/* Strip of three projects right under the hero */}
+        <section className="strip" aria-label="Recent work">
+          <div className="wrap">
+            {work.cases.map((c) => {
+              const Mock = mockups[c.id as keyof typeof mockups];
+              return (
+                <a href={`#case-${c.id}`} key={c.id}>
+                  <div className="strip__thumb">
+                    <Mock />
+                  </div>
+                  <b>{c.short}</b>
+                  <span>{c.stripMeta}</span>
+                </a>
+              );
+            })}
           </div>
         </section>
 
@@ -94,7 +105,7 @@ export default function Home() {
         {/* (01) Services */}
         <section className="band band--flush-top" id="services" aria-labelledby="services-title">
           <div className="wrap">
-            <div className="section-head">
+            <div className="section-head reveal">
               <span className="eyebrow">(01) Services</span>
               <h2 id="services-title">Three ways I can help, starting with the one most businesses need.</h2>
             </div>
@@ -129,10 +140,28 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Direct client offer: the one forest green panel */}
+        <section className="offer" aria-labelledby="offer-title">
+          <div className="wrap">
+            <span className="eyebrow">{offer.label}</span>
+            <div>
+              <h2 id="offer-title">
+                <Emphasis text={offer.headline} />
+              </h2>
+              <div className="offer__row">
+                <a className="btn btn--light" href={bookHref} {...bookProps}>
+                  Book a free 20-minute call <span className="arrow" aria-hidden="true">{bookExternal ? "↗" : "→"}</span>
+                </a>
+                <span>{offer.note}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* (02) Selected work */}
         <section className="band band--alt" id="work" aria-labelledby="work-title">
           <div className="wrap">
-            <div className="section-head">
+            <div className="section-head reveal">
               <span className="eyebrow">(02) Selected work</span>
               <div className="section-head__text">
                 <h2 id="work-title">{work.heading}</h2>
@@ -140,17 +169,26 @@ export default function Home() {
               </div>
             </div>
             <div className="work">
-              {work.cases.map((c) => {
-                const Mock = mockups[c.id as keyof typeof mockups];
+              {work.cases.map((c, i) => {
+                const Mock = c.featured ? BookingPair : mockups[c.id as keyof typeof mockups];
                 return (
-                  <article className={`case${c.featured ? " case--featured" : ""}`} key={c.id}>
+                  <article className={`case${c.featured ? " case--featured" : ""}`} key={c.id} id={`case-${c.id}`}>
                     <div className="case__pic">
                       <Mock />
                       <span className="case__pic-label">[Placeholder screenshot]</span>
                     </div>
+                    <p className="case__top">
+                      <i>{String(i + 1).padStart(2, "0")}</i>
+                      <span>{c.tag}</span>
+                    </p>
                     <h3 className="case__title">{c.title}</h3>
                     <p className="case__meta">{c.meta}</p>
                     <p className="case__result">{c.result}</p>
+                    <span className="case__go">
+                      View case study <span className="arrow" aria-hidden="true">→</span>
+                    </span>
+                    {/* [Placeholder] points at the contact form until each case study has its own page */}
+                    <a className="case__cover" href="#contact" aria-label={`${c.title}: case study (placeholder, opens contact form)`} />
                   </article>
                 );
               })}
@@ -161,7 +199,7 @@ export default function Home() {
         {/* (03) How I work */}
         <section className="band" aria-labelledby="process-title">
           <div className="wrap">
-            <div className="section-head">
+            <div className="section-head reveal">
               <span className="eyebrow">(03) How I work</span>
               <h2 id="process-title">A clear scope, small phases and a written update every week.</h2>
             </div>
@@ -181,7 +219,7 @@ export default function Home() {
 
         {/* Testimonial */}
         <section className="band band--alt" aria-label="Client testimonial">
-          <figure className="quote">
+          <figure className="quote reveal">
             <blockquote>“{testimonial.quote}”</blockquote>
             <figcaption className="eyebrow">{testimonial.attribution}</figcaption>
           </figure>
@@ -204,7 +242,7 @@ export default function Home() {
                 <p key={p.slice(0, 24)}>{p}</p>
               ))}
               <a className="text-link" href={bookHref} {...bookProps}>
-                Book a free 20-minute call {bookExternal ? "↗" : "→"}
+                Book a free 20-minute call <span className="arrow" aria-hidden="true">{bookExternal ? "↗" : "→"}</span>
               </a>
             </div>
           </div>
@@ -213,7 +251,7 @@ export default function Home() {
         {/* (05) FAQ */}
         <section className="band band--alt" id="faq" aria-labelledby="faq-title">
           <div className="wrap">
-            <div className="section-head">
+            <div className="section-head reveal">
               <span className="eyebrow">(05) Questions</span>
               <div className="section-head__text">
                 <h2 id="faq-title">What clients usually ask first.</h2>
@@ -241,14 +279,13 @@ export default function Home() {
               <p className="closing__lead">{closing.lead}</p>
               {site.bookingUrl ? (
                 <a className="btn btn--light" href={site.bookingUrl} {...bookProps}>
-                  Book a free 20-minute call <span aria-hidden="true">↗</span>
+                  Book a free 20-minute call <span className="arrow" aria-hidden="true">↗</span>
                 </a>
               ) : (
                 <a className="btn btn--light" href="#f-name">
-                  Book a free 20-minute call <span aria-hidden="true">→</span>
+                  Book a free 20-minute call <span className="arrow" aria-hidden="true">→</span>
                 </a>
               )}
-              <p className="closing__note">{closing.offer}</p>
               <p className="closing__booking">{closing.bookingPlaceholder}</p>
             </div>
             <ContactForm />
@@ -281,6 +318,7 @@ export default function Home() {
       </footer>
 
       <ChatDemo />
+      <Reveal />
     </>
   );
 }

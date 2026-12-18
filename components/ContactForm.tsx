@@ -127,7 +127,7 @@ export function ContactForm() {
         </label>
       </div>
       <button className="btn" type="submit" style={{ justifySelf: "start" }} disabled={status.kind === "sending"}>
-        Send message <span aria-hidden="true">→</span>
+        Send message <span className="arrow" aria-hidden="true">→</span>
       </button>
       <p
         className={`form__status${status.kind === "error" ? " form__status--error" : ""}`}

@@ -1,10 +1,12 @@
 # Jeremiah Caballero · portfolio
 
 One-page portfolio site built with Next.js (App Router) and TypeScript, ready for Vercel.
-It follows the approved private preview and the **Portfolio design system rules**, including
-section 7b (luxury layer): full-bleed hero at ~88% height, paper header over the hero that
-turns into the sticky paper bar, bottom-left headline in three lines on desktop, dark only in
-the hero and closing section, 300ms hero fade switched off under reduced motion.
+It follows the private preview and the **Portfolio design system rules**, whose guiding line is
+"professional and cool" (section 7b): a light hero with a bold Newsreader Medium headline and the
+intro video as a framed 16:9 still beside the call button, a plain sticky paper header, a strip of
+three projects under the hero, one forest green panel for the direct-client offer, numbered project
+cards with a desktop and phone pair for app screens, and small hover and scroll-in motion that turns
+off under reduced motion. Only the closing section and footer are dark.
 
 ## Run it
 
@@ -21,16 +23,17 @@ npm run build    # production build
 | `content/site.ts` | **All copy, prices, links, FAQ, placeholders.** Edit here. |
 | `app/globals.css` | Design tokens (rules section 11) and all styles |
 | `app/page.tsx` | The one page, section by section |
-| `components/` | Header, intro video dialog, contact form, AI demo, work mockups |
+| `components/` | Header, framed intro video, scroll-in reveal, contact form, AI demo, work mockups |
 | `app/api/contact/route.ts` | Contact form endpoint |
 
 ## Placeholders still to fill (everything in `[brackets]`)
 
-- Prices, care plan price and the direct-client offer (`[draft]`)
+- Prices, care plan price and the 15% direct-client offer (`[draft]`)
 - FAQ answers (`[Draft answers, check before launch.]`)
 - Hero still and intro video: put files in `public/` and set `site.hero.still`, `site.hero.video`, `site.hero.captions`
 - Portrait: `site.portrait`
-- Projects shipped number, case study results and real screenshots
+- Projects shipped number, case study results, years, real screenshots and case study pages (cards link to the contact form for now)
+- Intro video length (`site.hero.videoLength`)
 - Testimonial quote and attribution
 - Booking link (`site.bookingUrl`), profile links and email (`site.links`), call hours
 - Live AI assistant demo
