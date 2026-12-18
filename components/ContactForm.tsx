@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { form as copy, site } from "@/content/site";
+import { ph } from "@/lib/placeholder";
 import { validateContact, type ContactErrors, type ContactInput } from "@/lib/contact";
 
 type Status = { kind: "idle" | "sending" | "sent" | "error"; text: string };
@@ -55,12 +56,12 @@ export function ContactForm() {
       } else if (data.error === "not_connected") {
         setStatus({
           kind: "error",
-          text: `[Not connected yet] This form isn't wired up, so nothing was sent. Please ${fallbackContact}.`,
+          text: ph(`[Not connected yet] This form isn't wired up, so nothing was sent. Please ${fallbackContact}.`),
         });
       } else {
         setStatus({
           kind: "error",
-          text: `Something went wrong and your message wasn't sent. Try again, or ${fallbackContact}.`,
+          text: ph(`Something went wrong and your message wasn't sent. Try again, or ${fallbackContact}.`),
         });
       }
     } catch {

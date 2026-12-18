@@ -2,11 +2,11 @@
 
 One-page portfolio site built with Next.js (App Router) and TypeScript, ready for Vercel.
 It follows the private preview and the **Portfolio design system rules**, whose guiding line is
-"professional and cool" (section 7b): a light hero with a bold Newsreader Medium headline and the
-intro video as a framed 16:9 still beside the call button, a plain sticky paper header, a strip of
-three projects under the hero, one forest green panel for the direct-client offer, numbered project
-cards with a desktop and phone pair for app screens, and small hover and scroll-in motion that turns
-off under reduced motion. Only the closing section and footer are dark.
+"professional and cool" (section 7b), in a bold, sparse layout: a short oversized Newsreader
+Medium headline with one call button beside it, one big 16:9 intro video still right under it, a
+plain sticky paper header, services, one forest green panel for the direct-client offer, project
+cards with a desktop and phone pair for app screens, about, four FAQ questions and the contact
+form. Motion is small and turns off under reduced motion. Only the closing section and footer are dark.
 
 ## Run it
 
@@ -23,7 +23,7 @@ npm run build    # production build
 | `content/site.ts` | **All copy, prices, links, FAQ, placeholders.** Edit here. |
 | `app/globals.css` | Design tokens (rules section 11) and all styles |
 | `app/page.tsx` | The one page, section by section |
-| `components/` | Header, framed intro video, scroll-in reveal, contact form, AI demo, work mockups |
+| `components/` | Header, framed intro video, scroll-in reveal, contact form, work mockups |
 | `app/api/contact/route.ts` | Contact form endpoint |
 
 ## Placeholders still to fill (everything in `[brackets]`)
@@ -32,13 +32,14 @@ npm run build    # production build
 - FAQ answers (`[Draft answers, check before launch.]`)
 - Hero still and intro video: put files in `public/` and set `site.hero.still`, `site.hero.video`, `site.hero.captions`
 - Portrait: `site.portrait`
-- Projects shipped number, case study results, years, real screenshots and case study pages (cards link to the contact form for now)
-- Intro video length (`site.hero.videoLength`)
-- Testimonial quote and attribution
+- Case study results, real screenshots and case study pages (cards link to the contact form for now)
 - Booking link (`site.bookingUrl`), profile links and email (`site.links`), call hours
-- Live AI assistant demo
 
-Before launch, search the project for `[` — nothing in brackets should ship.
+Bracketed placeholders are **hidden on the page**: lines that are only a placeholder (results,
+notes, labels) don't render, and bracketed bits inside real text (`[draft]`) are stripped. Set
+`NEXT_PUBLIC_SHOW_PLACEHOLDERS=true` locally to see them all while filling in content. Profile
+links show in the footer only once they're set. Before launch, search the project for `[`:
+nothing in brackets should ship.
 
 ## Environment variables
 

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { site } from "@/content/site";
+import { showPlaceholders } from "@/lib/placeholder";
 import { PlayIcon } from "./icons";
 
 /**
@@ -12,7 +13,7 @@ import { PlayIcon } from "./icons";
 export function IntroVideo() {
   const dialog = useRef<HTMLDialogElement>(null);
   const video = useRef<HTMLVideoElement>(null);
-  const { video: src, captions, still, videoLabel, videoLength } = site.hero;
+  const { video: src, captions, still, videoLabel } = site.hero;
 
   const close = () => {
     video.current?.pause();
@@ -31,19 +32,18 @@ export function IntroVideo() {
           sizes="(max-width: 860px) 100vw, 60vw"
         />
       ) : (
-        <span className="video-frame__tag">[Placeholder: still from your intro video]</span>
+        showPlaceholders && <span className="video-frame__tag">[Placeholder: still from your intro video]</span>
       )}
       <div className="play">
         <button
           type="button"
-          aria-label={src ? "Play intro video" : "Play intro video (placeholder)"}
+          aria-label="Play intro video"
           aria-haspopup="dialog"
           onClick={() => dialog.current?.showModal()}
         >
           <PlayIcon />
         </button>
         <span className="play__caption">{videoLabel}</span>
-        <span className="play__time">00:00 / {videoLength}</span>
       </div>
 
       <dialog
@@ -60,7 +60,7 @@ export function IntroVideo() {
           </video>
         ) : (
           <div className="video-dialog__empty">
-            [Placeholder: your 60 to 90 second intro video, 16:9, captions on.]
+            {showPlaceholders ? "[Placeholder: your 60 to 90 second intro video, 16:9, captions on.]" : "The intro video is coming soon."}
           </div>
         )}
         <div className="video-dialog__bar">
