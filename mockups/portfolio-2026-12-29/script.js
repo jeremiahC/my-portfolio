@@ -131,3 +131,69 @@ if (roadmap) {
   document.fonts?.ready.then(layout);
   layout();
 }
+
+// ---------- About: line art draws itself when it scrolls into view; tap to replay ----------
+const drawFig = document.querySelector("[data-draw]");
+if (drawFig && !reduced) {
+  const paths = [...drawFig.querySelectorAll(".about__draw path")];
+  const lens = paths.map((p) => p.getTotalLength());
+  const total = lens.reduce((a, b) => a + b, 0);
+  const DRAW = 2000; // ms for the whole drawing
+  const raw = lens.map((l) => Math.max(20, (l / total) * DRAW));
+  const scale = DRAW / (0.85 * raw.reduce((a, b) => a + b, 0));
+  const durs = raw.map((d) => d * scale);
+  const hide = () => {
+    drawFig.classList.remove("is-done");
+    paths.forEach((p, i) => {
+      p.style.transition = "none";
+      p.style.strokeDasharray = lens[i];
+      p.style.strokeDashoffset = lens[i];
+    });
+  };
+  const play = () => {
+    hide();
+    void drawFig.offsetWidth;
+    let t = 200;
+    paths.forEach((p, i) => {
+      const d = durs[i];
+      p.style.transition = `stroke-dashoffset ${d}ms linear ${t}ms`;
+      p.style.strokeDashoffset = 0;
+      t += d * 0.85;
+    });
+    clearTimeout(drawFig._t);
+    drawFig._t = setTimeout(() => drawFig.classList.add("is-done"), t + 200);
+  };
+  hide();
+  if ("IntersectionObserver" in window) {
+    const drawIo = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) { play(); drawIo.disconnect(); }
+    }, { threshold: 0.5 });
+    drawIo.observe(drawFig);
+  } else {
+    play();
+  }
+  drawFig.addEventListener("click", play);
+}
+
+// ---------- Hero: blocks stack one by one, orange block last ----------
+const build = document.querySelector("[data-build]");
+if (build && !reduced) requestAnimationFrame(() => requestAnimationFrame(() => build.classList.add("is-built")));
+
+// ---------- Logo: the JC monogram writes itself once on load, then the dot pops in ----------
+const mark = document.querySelector(".logo-mark--write");
+if (mark && !reduced) {
+  const strokes = [...mark.querySelectorAll("path")];
+  const lens2 = strokes.map((p) => p.getTotalLength());
+  const all = lens2.reduce((a, b) => a + b, 0);
+  strokes.forEach((p, i) => { p.style.strokeDasharray = lens2[i]; p.style.strokeDashoffset = lens2[i]; });
+  requestAnimationFrame(() => {
+    let t = 250;
+    strokes.forEach((p, i) => {
+      const d = (lens2[i] / all) * 1300;
+      p.style.transition = `stroke-dashoffset ${d}ms ease-in-out ${t}ms`;
+      p.style.strokeDashoffset = 0;
+      t += d;
+    });
+    setTimeout(() => mark.classList.add("is-written"), t);
+  });
+}
