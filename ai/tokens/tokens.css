@@ -1,0 +1,65 @@
+/*
+ * Design tokens for the portfolio (rules section 11, as built).
+ * site/app/globals.css holds the same :root block and is what the build uses.
+ * Change both together; `npm run check:tokens` from the repo root fails if they drift.
+ */
+:root {
+  color-scheme: light;
+
+  /* Colour */
+  --paper: #f6f3ee;
+  --paper-2: #eee9e0;
+  --sand: #e4ded3;
+  --rule: #d8d1c4;
+  --ink: #17150f;
+  --ink-2: #6b655a;
+  --accent: #1f4d3f;
+  --accent-on-ink: #9cc7b6;
+  --muted-on-ink: #b8b1a3;
+  --faint-on-ink: #8a8376;
+  --line-on-ink: #3a362e;
+  --error: #a3341f;
+
+  /* Type (families come from next/font, see app/layout.tsx) */
+  --font-serif: var(--font-newsreader), "Newsreader", Georgia, serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --text-display-xl: clamp(2.625rem, 6vw, 5.375rem); /* 42 to 86 */
+  --text-display-l: clamp(2.75rem, 6.7vw, 6rem); /* 44 to 96 */
+  --text-h2: clamp(2rem, 3.1vw, 2.75rem); /* 32 to 44 */
+  --text-h3: clamp(1.75rem, 2.5vw, 2.25rem); /* 28 to 36 */
+  --text-h4: clamp(1.5rem, 2.2vw, 2rem); /* 24 to 32 */
+  --text-lead: 1.125rem; /* 18 */
+  --text-body: 0.9375rem; /* 15 */
+  --text-ui: 0.9375rem; /* 15 */
+  --text-small: 0.875rem; /* 14 */
+  --text-eyebrow: 0.875rem;
+  --tracking-eyebrow: 0.08em;
+  --tracking-display: -0.025em;
+
+  /* Space (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 56px;
+  --space-9: 80px;
+  --space-10: 96px;
+  --space-11: 128px;
+
+  /* Layout */
+  --content-max: 1140px;
+  --gutter: 24px;
+  --page-margin: clamp(24px, 10.4vw, 150px);
+  --header-h: 72px;
+
+  /* Shape */
+  --radius-media: 4px;
+  --radius-pill: 999px;
+  --border-hair: 1px solid var(--rule);
+  --border-strong: 1px solid var(--ink);
+  --focus-ring: 2px solid var(--accent);
+  --focus-offset: 2px;
+}
