@@ -1,180 +1,165 @@
 /**
- * All copy for the one-page site lives here.
+ * All copy for the one-page site lives here, taken from the approved mockup
+ * (mockups/portfolio-2026-12-29) and plan (ai/plans/portfolio.md). All copy is
+ * still draft until Jeremiah signs it off.
  *
- * Anything in [square brackets] is a placeholder that still needs Jeremiah's
- * real content or sign-off (design rules, section 8). The page hides bracketed
- * text (lib/placeholder.ts); set NEXT_PUBLIC_SHOW_PLACEHOLDERS=true to see it.
- * Search for "[" before launch: nothing in brackets should ship.
+ * Placeholders: a link left as "" renders as a marked placeholder that says
+ * what goes there when clicked. Work items with `example: true` are labelled
+ * "Example project" with a "Placeholder image" tag.
  */
 
 export const site = {
-  name: "Jeremiah Caballero",
-  tagline: "Websites and business apps",
+  name: "JC Solutions",
+  owner: "Jeremiah Caballero",
+  tagline: "Websites, prototypes and business apps",
   description:
-    "Full-stack developer and former tech lead with 9 years of experience. I build websites and business apps that bring you customers and save your team hours every week.",
-  location: "Full-stack developer, Philippines",
+    "Websites that get small businesses found online, prototypes for founders, and business apps that replace messy tools.",
 
-  /** Profile links. Empty strings render as marked placeholders. */
+  /** Links. "" = placeholder (the click shows what goes here). */
   links: {
-    linkedin: "", // [add LinkedIn URL]
-    upwork: "", // [add Upwork URL]
-    github: "", // [add GitHub URL]
-    email: "", // [add email address]
+    booking: "", // Calendly link
+    email: "", // email address, e.g. "mailto:hello@example.com"
+    linkedin: "", // LinkedIn profile URL
   },
-
-  /**
-   * Hero still and intro video. Drop the files in /public and set the paths.
-   * Until then the hero shows an ink placeholder with a bracketed label.
-   * Spec: 16:9, warm grade, poster frame shows your face, 60 to 90 seconds,
-   * captions on (design rules, sections 7 and 7b).
-   */
-  hero: {
-    still: "", // e.g. "/hero-still.jpg"  [Placeholder: still from your intro video]
-    video: "", // e.g. "/intro.mp4"
-    captions: "", // e.g. "/intro.en.vtt"
-    videoLabel: "Meet me before we talk",
-      },
-
-  /** Portrait for the About section, 4:5, natural light. */
-  portrait: "", // e.g. "/portrait.jpg"  [Placeholder: your portrait]
-
-  /** Cal.com or Calendly link. Empty = button scrolls to the form. */
-  bookingUrl: "", // [Placeholder: your Cal.com or Calendly link]
 };
 
-export const hero = {
-  kicker: "Jeremiah Caballero · Full-stack developer and filmmaker",
-  // Emphasis words are wrapped in *asterisks* and rendered as accent italics.
-  headline: "Websites and apps that bring you *customers*.",
-  lead: "I'm a full-stack developer and former tech lead. I build websites and business apps for small and growing businesses, from the first call to launch.",
-};
+/** What a placeholder link stands for, shown when it is clicked. */
+export const linkLabels = {
+  booking: "Calendly link",
+  email: "email address",
+  linkedin: "LinkedIn link",
+} as const;
 
-export const services = [
-  {
-    n: "01",
-    name: "Custom Website",
-    summary:
-      "A fast website designed around your brand that ranks on Google and turns visitors into enquiries.",
-    details:
-      "Design, development, on-page SEO, analytics and deployment, with 30 days of care included.",
-    price: "From $1,500 [draft]",
-  },
-  {
-    n: "02",
-    name: "Idea to Prototype",
-    summary: "See your idea working before you invest in the full build.",
-    details:
-      "A discovery workshop, a clickable or working prototype, and a build plan with phases and costs.",
-    price: "From $900 [draft]",
-  },
-  {
-    n: "03",
-    name: "Custom Business Apps",
-    summary:
-      "Replace spreadsheets and manual work with a tool built for how your business runs.",
-    details:
-      "Booking, staff scheduling, HR, inventory and client portals. Phase one in 4 to 6 weeks with a written scope. AI chat assistants and automation as an add-on.",
-    price: "Phase one from $6,000 [draft]",
-  },
+export const nav = [
+  { href: "#services", label: "Services" },
+  { href: "#work", label: "Work" },
+  { href: "#how", label: "How it works" },
+  { href: "#faq", label: "FAQ" },
+  { href: "#about", label: "About" },
 ];
 
-export const carePlan = {
-  title: "Monthly care plan.",
-  body: "After the 30 included days: hosting, updates, small changes and an SEO check-in for a flat monthly fee.",
-  note: "[Draft: care plan and service prices]",
+export const hero = {
+  eyebrow: "Websites · Prototypes · Business apps",
+  headline: "Websites and apps that grow your business.",
+  lead: "Websites that bring you customers, prototypes that prove your idea, and apps that replace messy spreadsheets. No tech skills needed.",
+};
+
+/** The main action on every button. */
+export const estimateLabel = "Get a free estimate";
+
+export const services = {
+  title: "Three ways I can help.",
+  note: "Starting prices. The free estimate gives you a range for your own project.",
+  items: [
+    {
+      name: "Custom Website",
+      summary: "A fast website that gets you found on Google and AI search and turns visitors into enquiries.",
+      price: "From $1,500",
+      time: "Live in about 2 to 3 weeks",
+    },
+    {
+      name: "Idea to Prototype",
+      summary: "See your idea working, and show it to customers or investors, before you pay for the full build.",
+      price: "From $900",
+      time: "About 2 to 3 weeks",
+    },
+    {
+      name: "Custom Business Apps",
+      summary: "Replace spreadsheets and manual work, like inventory and bookings, with a tool built for how you run.",
+      price: "From $6,000 for phase one",
+      time: "About 3 months or more",
+    },
+  ],
 };
 
 export const work = {
-  heading: "Software that replaced spreadsheets and email threads.",
-  note: "[Placeholder projects. Each gets its own page with the problem, what I built and the real result.]",
-  cases: [
+  title: "The kind of work I do.",
+  items: [
+    { art: "website", title: "Website for a local café", kind: "Website", example: true },
+    { art: "system", title: "Inventory system for a small shop", kind: "Business app", example: true },
+    { art: "prototype", title: "App prototype for a first-time founder", kind: "Prototype", example: true },
+  ] as const,
+};
+
+export const how = {
+  title: "From first call to launch, one clear step at a time.",
+  start: "Start",
+  finish: "Finish line: you're live.",
+  steps: [
     {
-      id: "bookings",
-      title: "Booking app for activity spaces",
-      meta: "Business app · Next.js, NestJS, PostgreSQL",
-      result: "Result: [add real result, for example hours saved per week]",
-      featured: true,
-      tag: "Featured",
-      short: "Booking app",
-      stripMeta: "Business app · [placeholder]",
+      title: "Plan",
+      text: "We talk through your goals, your customers and what's slowing you down.",
+      image: "/images/plan.webp",
+      alt: "A developer and a café owner talking over coffee, the developer sketching ideas in a notebook",
     },
     {
-      id: "hr",
-      title: "HR system for a growing team",
-      meta: "Business app · HR",
-      result: "Result: [add real result]",
-      tag: "[year]",
-      short: "HR system",
-      stripMeta: "Business app · [placeholder]",
+      title: "Agree on what you need",
+      text: "You get a clear written scope, price and timeline before any work starts.",
+      image: "/images/agree.webp",
+      alt: "A developer and a business owner shaking hands in front of a whiteboard plan",
     },
     {
-      id: "english",
-      title: "English learning app",
-      meta: "Web app · Education",
-      result: "Result: [add real result]",
-      tag: "[year]",
-      short: "English learning app",
-      stripMeta: "Web app · [placeholder]",
+      title: "Build, with a look every week",
+      text: "I build in small steps and show you progress each week, so there are no surprises.",
+      image: "/images/build.webp",
+      alt: "A weekly check-in: the business owner gives a thumbs up at the developer's laptop, a calendar day circled behind them",
+    },
+    {
+      title: "Test together",
+      text: "You try everything on your phone and laptop, and I fix what needs fixing.",
+      image: "/images/test.webp",
+      alt: "The business owner tries the new site on a phone while the developer takes notes",
+    },
+    {
+      title: "Launch, then 30 days of care",
+      text: "We go live, and for 30 days I handle fixes and small changes, included.",
+      image: "/images/launch.webp",
+      alt: "The owner serves a customer who shows the shop's website on a phone, while the developer waves",
+    },
+  ],
+};
+
+export const faq = {
+  title: "Questions clients ask first.",
+  items: [
+    {
+      q: "How much will my project cost?",
+      a: "Websites start from $1,500, prototypes from $900 and business apps from $6,000 for phase one. The free estimate gives you a rough range in a few minutes, and after a short call I send a fixed written quote.",
+    },
+    {
+      q: "How long does it take?",
+      a: "A website is usually live in about 2 to 3 weeks, a prototype takes about the same, and phase one of a business app about 3 months or more. These include a buffer, so the date I give you is a date I keep.",
+    },
+    {
+      q: "I'm in Australia or the US. Does the time difference matter?",
+      a: "No. I keep set hours that overlap with yours for calls, and most of the work happens in writing, so you often wake up to progress.",
+    },
+    {
+      q: "Do I own the website and the code?",
+      a: "Yes. Once the project is paid, the code, domain and accounts are yours. I can hand everything over or keep looking after it for you.",
     },
   ],
 };
 
 export const about = {
-  heading:
-    "I help business owners get software that fits how they actually work.",
-  paragraphs: [
-    "I've spent 9 years building web apps, most recently leading a development team as tech lead. I've seen what makes projects go well: a clear scope, small phases and someone who answers your messages.",
-    "Now I work directly with businesses. You talk to the person who designs and builds your project, from the first call to launch and after. I'm based in the Philippines and keep set hours for calls that overlap with yours [add your hours].",
-  ],
-};
-
-export const faq = {
-  note: "[Draft answers, check before launch.]",
-  items: [
-    {
-      q: "How much does a custom website cost?",
-      a: "It depends on the pages and features you need. Custom websites start from $1,500, prototypes from $900, and business apps from $6,000 for phase one. After our call I send a fixed written quote. [Draft prices]",
-    },
-    {
-      q: "How long does a project take?",
-      a: "A custom website usually takes 3 to 5 weeks. A prototype takes 1 to 3 weeks. Phase one of a business app takes 4 to 6 weeks, with the scope agreed in writing first.",
-    },
-    {
-      q: "Do you work with clients outside the Philippines?",
-      a: "Yes. I work with clients abroad and keep set hours for calls that overlap with yours. Most of the work happens in writing, so time zones rarely slow things down.",
-    },
-    {
-      q: "Do I own the code?",
-      a: "Yes. Once the project is paid, the code, domain and accounts are yours. I can hand everything over or keep looking after it on a care plan.",
-    },
-  ],
-};
-
-export const offer = {
-  label: "Direct clients",
-  headline: "Work with me directly and save *15%* for your first 3 months.",
-  note: "[Draft offer, check before launch]",
+  title: "Hi, I'm Jeremiah, the person behind JC Solutions.",
+  text: "I'm a full-stack developer and former tech lead with 9 years of experience. You work with me directly, from the first call to launch and after, and I reply within one business day.",
+  portrait: "/images/about-line.webp",
+  portraitAlt: "Jeremiah Caballero, smiling with arms crossed, drawn in line art",
 };
 
 export const closing = {
-  headline: "Have an idea or a slow website? *Let's talk.*",
-  lead: "Book a free 20-minute call, or tell me what you need and I'll reply within one business day.",
-  bookingPlaceholder:
-    "[Placeholder: your Cal.com or Calendly booking calendar goes here.]",
+  title: "Not sure what you need? Start with a free estimate.",
+  steps: [
+    { name: "Chat", text: "Answer a few quick questions about your project." },
+    { name: "Rough price", text: "See a price range straight away." },
+    { name: "Book a call", text: "Pick a time to plan it with me." },
+  ],
 };
 
-export const form = {
-  needs: [
-    "A custom website",
-    "A prototype of my idea",
-    "A custom business app",
-    "Help with my existing site",
-  ],
-  budgets: [
-    "Not sure yet",
-    "Under $2,000",
-    "$2,000 to $5,000",
-    "$5,000 to $10,000",
-    "Over $10,000",
-  ],
+/** The estimate chat isn't built yet: the button opens this placeholder. */
+export const estimate = {
+  title: "Free estimate",
+  text: "The estimate chat goes here. It asks a few questions about your project, gives a rough price range, then links to a call on Calendly.",
+  label: "Placeholder: AI estimate chat",
 };

@@ -4,7 +4,7 @@
 **Guiding line:** professional, strong first impression, sparse.
 **Direction:** navy, white and one orange button (plan approved 2026-12-29). See `ai/plans/portfolio.md`.
 **Source of truth:** the Claude Doc "Portfolio site plan".
-**Status:** used by `mockups/portfolio-2026-12-29/`. `site/` still reads `ai/design-systems/portfolio/` until the deploy stage moves the app to this system.
+**Status:** used by `mockups/portfolio-2026-12-29/` and read by `site/` (`npm run tokens` writes `site/app/tokens.css` and `site/lib/tokens.ts`).
 
 ## Colour use
 - White ground everywhere except the navy hero, the navy closing band and the footer.
