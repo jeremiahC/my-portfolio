@@ -32,7 +32,7 @@ Smooth, calm animation that walks the client through how working with him goes. 
 
 ## Page sections (one page)
 1. **Hero:** result-led headline, his services, "Get a free estimate" button. No photo here.
-2. **Services:** Custom Website (from $1,500), Idea to Prototype (from $900), Custom Business Apps (from $6,000 for phase one). Ballpark "starting from" prices only, no full price table; the estimate chat gives the real range. Each shows a time estimate with buffer: website live in about 2 to 3 weeks, prototype in about 2 to 3 weeks (it depends on the idea), business app phase one in about 6 to 8 weeks. Sell the speed, not the tool (no "because AI"). Prices and times are draft.
+2. **Services:** Custom Website (from $1,500), Idea to Prototype (from $900), Custom Business Apps (from $6,000 for phase one). Ballpark "starting from" prices only, no full price table; the estimate chat gives the real range. Each shows a time estimate with buffer: website live in about 2 to 3 weeks, prototype in about 2 to 3 weeks (it depends on the idea), business app phase one in about 3 months or more (3 months is the minimum). Sell the speed, not the tool (no "because AI"). Prices and times are draft.
 3. **Work:** three placeholder images until he has real projects.
 4. **How the estimate works:** three short steps (chat, rough price, book a call).
 5. **FAQ:** about four questions.
