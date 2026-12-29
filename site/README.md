@@ -23,7 +23,8 @@ npm run build    # production build
 | Path | What |
 | --- | --- |
 | `content/site.ts` | **All copy, prices, links, FAQ, placeholders.** Edit here. |
-| `app/globals.css` | Design tokens (rules section 11; mirrored in `../ai/tokens/`) and all styles |
+| `app/tokens.css` | Generated CSS variables from `../ai/design-systems/portfolio/tokens.json` (`npm run tokens`; runs before `dev` and `build`). Don't edit. |
+| `app/globals.css` | All styles, using only the tokens |
 | `app/page.tsx` | The one page, section by section |
 | `components/` | Header, framed intro video, scroll-in reveal, contact form, work mockups |
 | `app/api/contact/route.ts` | Contact form endpoint |

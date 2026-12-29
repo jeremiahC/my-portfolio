@@ -1,14 +1,15 @@
 # ai/: design harness
 
-Everything an AI assistant (or a person) needs to build pages that match the portfolio's design system.
+Shared rules on top, one design system per site or industry below them, and the skill that ties them together.
 
 | Path | What |
 | --- | --- |
-| `skills/portfolio-design/SKILL.md` | The skill: what to read, the rules that matter most, the workflow |
-| `rules/design-system-rules.md` | Snapshot of the "Portfolio design system rules" doc (the doc is the source of truth) |
-| `references/direction.md` | Current layout direction (bold and sparse) and what was removed |
-| `references/pinterest.md` | Notes from the Pinterest reference searches |
-| `tokens/tokens.css`, `tokens/tokens.json` | Design tokens as built |
-| `scripts/check-tokens.mjs` | Fails if the tokens here and in `site/app/globals.css` drift (`npm run check:tokens`) |
+| `rules/design-rules.md` | Rules every build follows, whatever the industry |
+| `rules/checklist.md` | Checklist before anything ships |
+| `design-systems/portfolio/` | The portfolio's design system: `tokens.json` (read by `site/`), `components.md`, `notes.md`, `references/` |
+| `design-systems/_template/` | The same files, empty: copy to `design-systems/<industry>/` for a new one |
+| `skills/build-website.md` | The skill: pick a design system, build, save the output to `mockups/` |
 
-To let Claude Code load the skill automatically, copy or link `skills/portfolio-design` into `.claude/skills/`.
+Priority when they disagree: the client's request, then `rules/`, then the design system, then its references.
+
+`site/` generates `site/app/tokens.css` from `design-systems/portfolio/tokens.json` before every `dev` and `build` (or `npm run tokens`). To let Claude Code load the skill automatically, copy or link `skills/build-website.md` into `.claude/skills/build-website/SKILL.md`.

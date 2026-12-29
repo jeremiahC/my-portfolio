@@ -1,13 +1,13 @@
 {
   "name": "jeremiah-caballero-portfolio-repo",
   "private": true,
-  "description": "Portfolio repo: ai/ (design harness), mockups/, site/ (Next.js app). Scripts run the app in site/.",
+  "description": "Portfolio repo: ai/ (design harness: shared rules, design systems, skills), mockups/ (one folder per build), site/ (the portfolio's Next.js app).",
   "scripts": {
     "setup": "npm --prefix site ci",
     "dev": "npm --prefix site run dev",
     "build": "npm --prefix site run build",
     "start": "npm --prefix site run start",
     "lint": "npm --prefix site run lint",
-    "check:tokens": "node ai/scripts/check-tokens.mjs"
+    "tokens": "npm --prefix site run tokens"
   }
 }

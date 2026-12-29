@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Newsreader } from "next/font/google";
 import { site } from "@/content/site";
+import "./tokens.css";
 import "./globals.css";
 
 const newsreader = Newsreader({
