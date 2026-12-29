@@ -24,7 +24,11 @@ Run through this for every build, then save the result in the build's `mockups/<
 - [ ] One h1, headings in order, alt text, video captions
 - [ ] Motion off under reduced motion; no autoplay with sound
 
+## Code
+- [ ] App (`site/`): no repeated markup or values (DRY), nothing more complex than needed (KISS), components in the right atomic level
+- [ ] Mock-up: only `index.html`, `styles.css` and optional `script.js`; no framework or build step; opens from the file system
+
 ## Build
-- [ ] The build passes
+- [ ] The app build passes (for app changes)
 - [ ] No horizontal overflow and no console errors at 1440, 1280 and 390 wide
-- [ ] Screenshots saved to `mockups/<name>-<date>/`
+- [ ] Mock-up saved as HTML in `mockups/<name>-<date>/` with a `README.md`

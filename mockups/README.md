@@ -2,7 +2,7 @@
 
 One folder per build: `mockups/<design-system>-<YYYY-MM-DD>/`, e.g. `mockups/coffee-shop-2026-12-29/`.
 
-Each holds screenshots at 1440, 1280 and 390 wide (first screen and full page) and a `README.md` with what was built, the design system used and the checklist. Builds for design systems other than the portfolio also keep their mock-up site in `site/` inside the folder. See `ai/skills/build-website.md`.
+Mock-ups are strictly HTML: each folder holds plain `index.html`, `styles.css` and, if needed, `script.js` (no framework, no build step; open `index.html` in a browser), plus a `README.md` with what was built, the design system used and the checklist. See `ai/rules/coding-rules.md` and `ai/skills/build-website.md`.
 
 | Build | What |
 | --- | --- |

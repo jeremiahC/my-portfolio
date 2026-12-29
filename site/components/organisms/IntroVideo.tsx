@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRef } from "react";
 import { site } from "@/content/site";
 import { showPlaceholders } from "@/lib/placeholder";
-import { PlayIcon } from "./icons";
+import { PlayIcon } from "@/components/atoms/icons";
 
 /**
  * The intro video as a framed 16:9 still with a round paper play button

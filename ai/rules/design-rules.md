@@ -63,7 +63,8 @@ When looks and clarity pull apart, clarity wins: a visitor has to understand the
 - Hide placeholders on the rendered page; lines that are only a placeholder don't render.
 - Search for `[` before launch: nothing in brackets ships.
 
-## 9. Output
+## 9. Code and output
 
-- Screenshot every build at 1440, 1280 and 390 wide (first screen and full page) into `mockups/<design-system>-<YYYY-MM-DD>/`.
-- Check it against `ai/rules/checklist.md` before calling it done.
+- Code follows `ai/rules/coding-rules.md`: DRY, KISS and atomic design for the app (`site/`); basic HTML, CSS and JS for mock-ups.
+- Every mock-up is plain HTML, CSS and JS in `mockups/<design-system>-<YYYY-MM-DD>/`, with a `README.md`. Mock-ups are strictly HTML: no screenshots stored there.
+- Check the build at 1440, 1280 and 390 wide and against `ai/rules/checklist.md` before calling it done.

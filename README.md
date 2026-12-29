@@ -3,8 +3,8 @@
 | Folder | What |
 | --- | --- |
 | [`ai/`](ai/) | Design harness: shared rules, one design system per site or industry, and the build skill |
-| [`mockups/`](mockups/) | One folder per build, e.g. `mockups/coffee-shop-2026-12-29/` |
-| [`site/`](site/) | The website: Next.js app, ready for Vercel ([details](site/README.md)) |
+| [`mockups/`](mockups/) | One folder per build, each plain HTML, CSS and JS, e.g. `mockups/coffee-shop-2026-12-29/` |
+| [`site/`](site/) | The website: Next.js app built with DRY, KISS and atomic design, ready for Vercel ([details](site/README.md)) |
 
 ## Run it
 

@@ -25,8 +25,8 @@ npm run build    # production build
 | `content/site.ts` | **All copy, prices, links, FAQ, placeholders.** Edit here. |
 | `app/tokens.css` | Generated CSS variables from `../ai/design-systems/portfolio/tokens.json` (`npm run tokens`; runs before `dev` and `build`). Don't edit. |
 | `app/globals.css` | All styles, using only the tokens |
-| `app/page.tsx` | The one page, section by section |
-| `components/` | Header, framed intro video, scroll-in reveal, contact form, work mockups |
+| `app/page.tsx` | The page: organisms composed in the OnePage template |
+| `components/` | Atomic design (see `../ai/rules/coding-rules.md`): `atoms/` (BookLink, Emphasis, icons), `molecules/` (SectionHead, ScreenMocks), `organisms/` (Header, Hero, Services, Offer, Work, About, Faq, Closing, Footer, IntroVideo, ContactForm), `templates/` (OnePage, Reveal) |
 | `app/api/contact/route.ts` | Contact form endpoint |
 
 ## Placeholders still to fill (everything in `[brackets]`)
