@@ -23,7 +23,7 @@ Items marked (default) were Claude's picks for him to check.
 
 ## Motion
 Smooth, calm animation that walks the client through how working with him goes. Motion explains the process; it never decorates.
-- **Process journey ("How it works"):** a roadmap animation. It starts at a starting line; as the visitor scrolls, a navy path draws forward and a small orange marker travels along it. Each milestone flag animates as the marker reaches it (pops in, its step text slides up), until the finish line, where the "Get a free estimate" button appears. Milestones: 1. Plan (we talk through your goals), 2. Agree on what you need, 3. Build, with a look at progress each week, 4. Test together, 5. Launch, then 30 days of care. Plain words for clients, no process names like "agile" on the site. Above the roadmap, one line-art image per stage (five in a row; a swipeable row on phones) helps clients picture how each stage works.
+- **Process journey ("How it works"):** a roadmap animation. It starts at a starting line; as the visitor scrolls, a navy path draws forward and a small orange marker travels along it. Each milestone flag animates as the marker reaches it (pops in, its step text slides up), until the finish line, where the "Get a free estimate" button appears. Milestones: 1. Plan (we talk through your goals), 2. Agree on what you need, 3. Build, with a look at progress each week, 4. Test together, 5. Launch, then 30 days of care. Plain words for clients, no process names like "agile" on the site. Each milestone has a line-art image of the developer and the client working together, beside its step text (below it on phones), that pops up when the marker reaches that milestone, so clients can picture each stage. With reduced motion, all images show at once.
 - **Page:** sections fade and rise gently on scroll; work images and cards lift slightly on hover.
 - **Main button:** a soft orange glow or arrow nudge on hover, no bouncing.
 - **Feel:** slow and smooth easing (about 400 to 600 ms), nothing flashy, no spinning or glow effects.
@@ -45,16 +45,17 @@ Colour phrase used in all three: thin navy blue outlines (#0B1F3A) with small or
 - **Business system:** minimal line art of a laptop showing a simple inventory dashboard with a table and a bar chart, plus the colour phrase.
 - **Prototype:** minimal line art of three phone screens showing a simple app prototype, plus the colour phrase.
 
-Stage images for "How it works" (same colour phrase, but 4:3 instead of 16:9):
-- **1. Plan:** minimal line art of two speech bubbles above a small notepad, a friendly first conversation about goals, plus the colour phrase.
-- **2. Agree on what you need:** minimal line art of a one-page written scope with a short checklist, orange check marks and a signature line, plus the colour phrase.
-- **3. Build, with a look every week:** minimal line art of a laptop showing a half-built web page (some blocks drawn with dashed outlines) beside a small weekly calendar with orange ticks, plus the colour phrase.
-- **4. Test together:** minimal line art of a laptop and a phone side by side showing the same page, with an orange check mark in a circle, plus the colour phrase.
-- **5. Launch, then 30 days of care:** minimal line art of a live website window with a small orange flag, beside a small calendar marked "30", plus the colour phrase.
+Milestone images for "How it works": people working together, not devices. Add this style line to each:
+`Minimal line-art illustration, thin navy (#0B1F3A) outlines on a pure white background, lots of negative space, small orange (#EA580C) accents, soft orange offset shadow behind the people, simple friendly figures with minimal facial detail, flat, no gradients, no text, 4:3.`
+- **1. Plan:** A developer and a small café owner sitting across a small table with coffee, the owner talking and gesturing while the developer listens and sketches ideas in a notebook.
+- **2. Agree on what you need:** The developer and a business owner standing side by side at a whiteboard with simple boxes and arrows, the owner pointing at one box and both smiling, a handshake about to happen.
+- **3. Build, with a look every week:** A weekly check-in: the developer turning a screen toward the business owner who leans in with interest, the owner giving a thumbs up, a small calendar on the wall with one day circled.
+- **4. Test together:** The business owner trying the new site on their phone while the developer sits beside them taking notes, both focused and relaxed, one sticky note with a tick.
+- **5. Launch, then 30 days of care:** The business owner at their shop counter happily serving a customer who holds a phone showing the shop's website, the developer in the background giving a friendly wave, a small heart or wrench icon for ongoing care.
 
 ## Real vs placeholder
 - **Real:** his photo, services, colours, sections.
-- **Placeholder:** the three work images, the five stage images, the Calendly link, all headline and section copy (drafts for his approval), FAQ answers, the AI estimate's price ranges.
+- **Placeholder:** the three work images, the five milestone images, the Calendly link, all headline and section copy (drafts for his approval), FAQ answers, the AI estimate's price ranges.
 
 ## Tech and tracking
 - **Build:** mockup first in plain HTML, CSS and JS in `mockups/`; then the Next.js app in `site/` with DRY, KISS and atomic design.

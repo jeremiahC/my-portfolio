@@ -277,35 +277,6 @@ svg { display: block; }
   font-size: 0.75rem;
 }
 
-/* ---------- Stage images (before the roadmap) ---------- */
-
-.stages {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--space-5);
-  margin: 0 0 var(--space-9);
-  padding: 0;
-  list-style: none;
-}
-
-.stage { display: grid; gap: var(--space-3); }
-
-.stage__img {
-  position: relative;
-  margin: 0;
-  aspect-ratio: 4 / 3;
-  border: var(--border-hair);
-  border-radius: var(--radius-media);
-  background: var(--white);
-  transition: transform var(--duration) var(--ease), border-color var(--duration) var(--ease);
-}
-
-.stage:hover .stage__img { transform: translateY(-4px); border-color: var(--navy); }
-.stage__img svg { width: 100%; height: 100%; }
-.stage__num { fill: var(--orange); stroke: none; font: 600 14px var(--font-sans); }
-.stage__name { font-weight: 600; font-size: var(--text-small); }
-.stage .ph-label { bottom: 6px; left: 10px; font-size: 0.6875rem; }
-
 /* ---------- Roadmap ---------- */
 
 .roadmap { position: relative; }
@@ -350,9 +321,31 @@ svg { display: block; }
   list-style: none;
 }
 
-.milestone { display: grid; gap: var(--space-2); max-width: 36ch; }
-.milestone:nth-child(odd) { grid-column: 1; justify-self: end; text-align: right; }
-.milestone:nth-child(even) { grid-column: 2; justify-self: start; }
+/* Each milestone spans the row: its text on one side of the path, its image on the other. */
+.milestone {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 200px;
+  align-items: center;
+}
+.milestone__text { display: grid; gap: var(--space-2); max-width: 36ch; }
+.milestone:nth-child(odd) .milestone__text { grid-area: 1 / 1; justify-self: end; text-align: right; }
+.milestone:nth-child(odd) .milestone__img { grid-area: 1 / 2; justify-self: start; }
+.milestone:nth-child(even) .milestone__text { grid-area: 1 / 2; justify-self: start; }
+.milestone:nth-child(even) .milestone__img { grid-area: 1 / 1; justify-self: end; }
+
+.milestone__img {
+  position: relative;
+  width: min(100%, 260px);
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  border: var(--border-hair);
+  border-radius: var(--radius-media);
+  background: var(--white);
+}
+.milestone__img svg { width: 100%; height: 100%; }
+.milestone__img .ph-label { bottom: 6px; left: 10px; font-size: 0.6875rem; }
 .milestone:nth-child(1) { grid-row: 1; }
 .milestone:nth-child(2) { grid-row: 2; }
 .milestone:nth-child(3) { grid-row: 3; }
@@ -483,6 +476,9 @@ svg { display: block; }
 
 .motion .milestone { opacity: 0; transform: translateY(16px); transition: opacity var(--duration) var(--ease), transform var(--duration) var(--ease); }
 .motion .milestone.is-on { opacity: 1; transform: none; }
+/* The image pops up just after its step text, when the marker reaches the milestone. */
+.motion .milestone__img { opacity: 0; transform: scale(0.88); transition: opacity var(--duration) var(--ease) 150ms, transform var(--duration) cubic-bezier(0.34, 1.4, 0.64, 1) 150ms; }
+.motion .milestone.is-on .milestone__img { opacity: 1; transform: none; }
 .motion .flag { transform: scale(0.6); }
 .motion .flag.is-on { transform: scale(1); }
 .motion .roadmap__finish { opacity: 0; transform: translateY(16px); transition: opacity var(--duration) var(--ease), transform var(--duration) var(--ease); }
@@ -503,23 +499,11 @@ svg { display: block; }
   .about__photo { max-width: 320px; }
 }
 
-@media (max-width: 960px) {
-  .stages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
 @media (max-width: 760px) {
-  /* Stage images become a swipeable row on phones. */
-  .stages {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: 62%;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding-bottom: var(--space-3);
-  }
-  .stage { scroll-snap-align: start; }
   .roadmap__steps { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-8); padding-left: 56px; }
-  .milestone:nth-child(odd), .milestone:nth-child(even) { grid-column: 1; justify-self: start; text-align: left; }
+  .milestone { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-4); }
+  .milestone:nth-child(odd) .milestone__text, .milestone:nth-child(even) .milestone__text { grid-area: 1 / 1; justify-self: start; text-align: left; }
+  .milestone:nth-child(odd) .milestone__img, .milestone:nth-child(even) .milestone__img { grid-area: 2 / 1; justify-self: start; }
   .roadmap__start, .roadmap__finish-label { text-align: left; padding-left: 56px; }
   .roadmap__finish { justify-items: start; padding-left: 56px; }
 }
