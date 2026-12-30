@@ -3,9 +3,9 @@
 **Demo project.** Quoll Street Café is a fictional business, invented as a demo case study to show clients the **Custom Website** service. No real client, customer or review appears in it.
 
 Status: **draft, waiting for Jeremiah's approval** (merging the plan PR approves it).
-Folder: `demos/cafe-website/`. Design system: `ai/design-systems/coffee-shop/`.
+Folder: `demos/cafe-website/`. Design system: `ai/design-systems/coffee/`.
 There is no client to interview, so every answer below is Claude's pick. Change any of them in the PR.
-Updated 2026-12-30: the look now follows the four coffee shop references Jeremiah shared. What was taken from each is in `ai/design-systems/coffee-shop/references/README.md`.
+Updated 2026-12-30: the look now follows the four coffee shop references Jeremiah shared. What was taken from each is in `ai/design-systems/coffee/references/README.md`.
 
 ## 1. Summary
 - **What it is:** a one-page website for a neighbourhood café with a kitchen, in the fictional suburb of Tarnbrook, Victoria.
@@ -23,7 +23,7 @@ Updated 2026-12-30: the look now follows the four coffee shop references Jeremia
 - **Tone:** a friendly person behind the counter. Short, specific, a little dry. Never precious about coffee.
 
 ## 3. Design system
-The demo uses the shared **coffee shop** design system, so the next café or roaster can start from it too. Full values are in `ai/design-systems/coffee-shop/tokens.json`; usage is in `components.md` and `notes.md`. Only the logo, copy and photos belong to Quoll Street.
+The demo uses the shared **coffee industry** design system, so the next café or roaster can start from it too. Full values are in `ai/design-systems/coffee/tokens.json`; usage is in `components.md` and `notes.md`. Only the logo, copy and photos belong to Quoll Street.
 
 | Part | Choice |
 | --- | --- |
@@ -155,7 +155,7 @@ Drawn in code as SVG: wordmark and spots, street map, favicon, share image.
 ## 8. Tech and deploy
 - **Mockup PR:** plain HTML, CSS and JS in `mockups/cafe-website-<date>/`, with every section and the working filters, open status and booking form.
 - **Build PR:** a Next.js app (App Router, TypeScript) in `demos/cafe-website/`, with the same layout as `site/`: `app/`, `components/` by atomic level, `content/`, `lib/`. `site/` isn't touched.
-- **Tokens:** generated from the design system. The three demos share one script, `demos/scripts/tokens.mjs`, which takes the design system's name (`coffee-shop` here).
+- **Tokens:** generated from the design system. The three demos share one script, `demos/scripts/tokens.mjs`, which takes the design system's name (`coffee` here).
 - **No backend:** the form checks its fields and shows the confirmation in the browser. Nothing is sent or stored.
 - **Hosting later:** its own Vercel project with the root directory set to `demos/cafe-website`. Nothing is deployed until Jeremiah says so.
 - **Search:** the demo is set to `noindex` and has no business structured data, so a made-up café never shows up in Google as a real one. Page titles end in "(demo)".

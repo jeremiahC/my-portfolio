@@ -1,4 +1,4 @@
-# Coffee shop: components
+# Coffee industry: components
 
 Warm, photo-led, with a high-contrast serif on cream. Values come from `tokens.json`.
 

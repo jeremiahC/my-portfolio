@@ -1,4 +1,4 @@
-# Coffee shop: notes
+# Coffee industry: notes
 
 **Who:** cafés, coffee shops and small roasters whose visitors should come in, book or order. First used by the **fictional** Quoll Street Café demo (`ai/plans/cafe-website.md`).
 **Guiding line:** warm, slow morning light.

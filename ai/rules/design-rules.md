@@ -1,6 +1,6 @@
 # Design rules (every build)
 
-These rules apply to every site, whatever the industry. Each design system in `ai/design-systems/<name>/` sets the look (tokens, components, voice) on top of them. A design system may override a rule marked **default**; it never overrides the others.
+These rules apply to every site, whatever the industry. Each industry's design system in `ai/design-systems/<industry>/` sets the look (tokens, components, voice) on top of them. A design system may override a rule marked **default**; it never overrides the others.
 
 ## 1. Order of priority
 
@@ -66,5 +66,5 @@ When looks and clarity pull apart, clarity wins: a visitor has to understand the
 ## 9. Code and output
 
 - Code follows `ai/rules/coding-rules.md`: DRY, KISS and atomic design for the app (`site/`); basic HTML, CSS and JS for mock-ups.
-- Every mock-up is plain HTML, CSS and JS in `mockups/<design-system>-<YYYY-MM-DD>/`, with a `README.md`. Mock-ups are strictly HTML: no screenshots stored there.
+- Every mock-up is plain HTML, CSS and JS in `mockups/<site>-<YYYY-MM-DD>/`, with a `README.md`. Mock-ups are strictly HTML: no screenshots stored there.
 - Check the build at 1440, 1280 and 390 wide and against `ai/rules/checklist.md` before calling it done.

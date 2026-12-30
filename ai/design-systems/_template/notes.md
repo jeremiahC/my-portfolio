@@ -1,4 +1,4 @@
-# [Industry or site]: notes
+# [Industry]: notes
 
 **Who:** [the business, who it serves, what visitors should do]
 **Guiding line:** [two or three words, e.g. "warm and local"]
