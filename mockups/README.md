@@ -8,3 +8,4 @@ Mock-ups are strictly HTML: each folder holds plain `index.html`, `styles.css` a
 | --- | --- |
 | [`portfolio-2026-12-18/`](portfolio-2026-12-18/) | Portfolio, bold and sparse direction |
 | [`portfolio-2026-12-29/`](portfolio-2026-12-29/) | Portfolio from the approved plan: navy, white and orange, scroll roadmap (design system `portfolio-v2`) |
+| [`cafe-website-2026-12-30/`](cafe-website-2026-12-30/) | **Demo:** Quoll Street Café, a fictional business (design system `coffee`) |

@@ -2,7 +2,7 @@
 
 **Who:** cafés, coffee shops and small roasters whose visitors should come in, book or order. First used by the **fictional** Quoll Street Café demo (`ai/plans/cafe-website.md`).
 **Guiding line:** warm, slow morning light.
-**Direction:** photo-led cream and espresso with a high-contrast serif (2026-12-30, from references Jeremiah picked; draft until the plan PR is merged).
+**Direction:** photo-led cream and espresso with a high-contrast serif (2026-12-30, from references Jeremiah picked; approved with the café plan).
 **Source of truth:** `references/README.md` for the look; each site's plan for its content.
 
 ## What changes per business
@@ -12,7 +12,7 @@
 ## Colour use
 - Cream (`paper`) is the main ground, with deeper cream (`paper-2`) for the menu or booking section.
 - Espresso (`ink`) is for text, one story band and the footer. Two dark areas per page at most, never touching.
-- Copper (`accent`) goes on the main button and one word of the hero headline, under 5% of a screen. On dark use `accent-on-ink`; plain copper on espresso fails (2.42:1).
+- Copper (`accent`) goes on the last words of the hero headline and selected details, under 5% of a screen. On dark use `accent-on-ink`; plain copper on espresso fails (2.42:1).
 - Green comes from plants in the photos, not from the interface. `open` is for the "Open" status text only, always with the word.
 
 ## Checked contrast pairings (WCAG AA)
@@ -47,4 +47,6 @@
 
 ## Rules this system overrides
 - Default radius: 12px on photos and 8px on fields, to match the softer look of the references.
-- Eyebrow: not used, so the eyebrow tokens match small text.
+- Eyebrow: 13px spaced capitals, below the usual 15px, for short labels only. Never for anything a visitor needs to read to act.
+- Fades: allowed only from a page colour into a photo, so text on it stays readable. No decorative gradients.
+- Changed 2026-12-30, after Jeremiah said the first mockup wasn't close enough to his references: full-width hero photo, text on photo cards, three-panel story band, facts row.
