@@ -2,7 +2,7 @@
 
 **Who:** cafés, coffee shops and small roasters whose visitors should come in, book or order. First used by the **fictional** Quoll Street Café demo (`ai/plans/cafe-website.md`).
 **Guiding line:** warm, slow morning light.
-**Direction:** photo-led cream and espresso with a high-contrast serif (2026-12-30, from references Jeremiah picked; draft until the plan PR is merged).
+**Direction:** photo-led cream and espresso with a high-contrast serif (2026-12-30, from references Jeremiah picked; approved with the café plan).
 **Source of truth:** `references/README.md` for the look; each site's plan for its content.
 
 ## What changes per business

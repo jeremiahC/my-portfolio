@@ -29,7 +29,7 @@ Warm, photo-led, with a high-contrast serif on cream. Values come from `tokens.j
 | Text link | Underlined, current text colour or copper. | |
 | Section head | h2 left; an optional short line or link at the right on desktop. | Eyebrows, numbers |
 | Favourites | Four dishes in a row on desktop, two by two on phones: 4:5 photo with 12px corners, then name, one line and price on the cream below. | Text over the photo, boxes, shadows, a plus button when nothing can be ordered |
-| Menu list | Two columns on desktop, one on phones. Dish left, price right on the same line, tags after the name. | A photo for every dish |
+| Menu list | One column per category on desktop (three at most), one column on phones. Dish left, price right on the same line, tags after the name. | A photo for every dish |
 | Filters | Pill toggle buttons, 44px high, espresso fill when on, with `aria-pressed`. | Dropdowns |
 | Story band | Espresso ground, serif heading and lead text on one side, 3:2 photo filling the other to the edge. One per page. | Slogans set as decoration |
 | Photo and text rows | Optional, for roasters or longer stories: photo and text swap sides, three rows at most. | Large 01, 02, 03 numbers |

@@ -2,7 +2,7 @@
 
 **Demo project.** Quoll Street Café is a fictional business, invented as a demo case study to show clients the **Custom Website** service. No real client, customer or review appears in it.
 
-Status: **draft, waiting for Jeremiah's approval** (merging the plan PR approves it).
+Status: **approved** by Jeremiah on 2026-12-30 (PR #4). Mockup: `mockups/cafe-website-2026-12-30/`.
 Folder: `demos/cafe-website/`. Design system: `ai/design-systems/coffee/`.
 There is no client to interview, so every answer below is Claude's pick. Change any of them in the PR.
 Updated 2026-12-30: the look now follows the four coffee shop references Jeremiah shared. What was taken from each is in `ai/design-systems/coffee/references/README.md`.
