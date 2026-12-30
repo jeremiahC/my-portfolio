@@ -1,24 +1,28 @@
-import Image from "next/image";
-import { about, site } from "@/content/site";
-import { ph, showPlaceholders } from "@/lib/placeholder";
+import { Eyebrow } from "@/components/atoms/Eyebrow";
+import { SiteLink } from "@/components/atoms/SiteLink";
+import { Portrait } from "@/components/molecules/Portrait";
+import { about } from "@/content/site";
 
 export function About() {
   return (
-    <section className="band" id="about" aria-labelledby="about-title">
+    <section className="band band--line" id="about" aria-labelledby="about-title">
       <div className="wrap about">
-        <div className="portrait">
-          {site.portrait ? (
-            <Image src={site.portrait} alt="Portrait of Jeremiah Caballero" width={800} height={1000} sizes="(max-width: 820px) 360px, 40vw" />
-          ) : (
-            showPlaceholders && "[Placeholder: your portrait, 4:5, natural light]"
-          )}
-        </div>
-        <div className="about__text">
-          <span className="eyebrow">About</span>
-          <h2 id="about-title">{about.heading}</h2>
-          {about.paragraphs.map((p) => (
-            <p key={p.slice(0, 24)}>{ph(p)}</p>
-          ))}
+        <Portrait src={about.portrait} alt={about.portraitAlt} />
+        <div className="about__text reveal">
+          <Eyebrow>About</Eyebrow>
+          <h2 id="about-title">{about.title}</h2>
+          <p>{about.text}</p>
+          <ul className="contact">
+            <li>
+              <SiteLink to="booking">Book a call ↗</SiteLink>
+            </li>
+            <li>
+              <SiteLink to="email">Email me</SiteLink>
+            </li>
+            <li>
+              <SiteLink to="linkedin">LinkedIn ↗</SiteLink>
+            </li>
+          </ul>
         </div>
       </div>
     </section>

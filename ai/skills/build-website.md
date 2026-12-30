@@ -18,7 +18,7 @@ The client's request wins, then the shared rules, then the design system (design
 
 ## 3. Build
 - **Mock-up (every build):** plain `index.html`, `styles.css` and, only if needed, `script.js` in `mockups/<name>-<YYYY-MM-DD>/`. No framework, no build step; it opens from the file system. Put the design system's tokens as CSS variables at the top of `styles.css`. Keep it basic: DRY, KISS and atomic design don't apply to mock-ups.
-- **The app (portfolio only, when asked to change the site):** change `site/`, following DRY, KISS and atomic design (`ai/rules/coding-rules.md`): copy in `site/content/site.ts`; atoms, molecules, organisms and templates in `site/components/`; the page in `site/app/page.tsx`; styles in `site/app/globals.css`. Tokens come from `ai/design-systems/portfolio/tokens.json`; after editing it run `npm run tokens` (it also runs before `dev` and `build`).
+- **The app (portfolio only, when asked to change the site):** change `site/`, following DRY, KISS and atomic design (`ai/rules/coding-rules.md`): copy in `site/content/site.ts`; atoms, molecules, organisms and templates in `site/components/`; the page in `site/app/page.tsx`; styles in `site/app/globals.css`. Tokens come from `ai/design-systems/portfolio-v2/tokens.json`; after editing it run `npm run tokens` (it also runs before `dev` and `build`).
 - Mark unfinished content in `[brackets]` and hide it on the page. Never invent proof.
 
 ## 4. Check and save

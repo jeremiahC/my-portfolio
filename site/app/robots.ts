@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
+import { isLive, siteUrl } from "@/lib/env";
 
 export default function robots(): MetadataRoute.Robots {
-  const isLive = process.env.NEXT_PUBLIC_SITE_LIVE === "true";
   return isLive
-    ? { rules: { userAgent: "*", allow: "/" } }
+    ? { rules: { userAgent: "*", allow: "/" }, sitemap: `${siteUrl}/sitemap.xml` }
     : { rules: { userAgent: "*", disallow: "/" } };
 }

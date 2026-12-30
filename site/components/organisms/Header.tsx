@@ -1,21 +1,13 @@
-import { site } from "@/content/site";
+import { SiteLink } from "@/components/atoms/SiteLink";
+import { Wordmark } from "@/components/molecules/Wordmark";
+import { nav } from "@/content/site";
 
-const nav = [
-  { href: "#services", label: "Services" },
-  { href: "#work", label: "Work" },
-  { href: "#about", label: "About" },
-  { href: "#faq", label: "FAQ" },
-];
-
-/** Sticky paper bar with a hairline from the first screen (rules 7b). */
+/** Floating glass navbar over the hero; the logo writes itself on load. */
 export function Header() {
   return (
     <header className="site-header">
       <div className="wrap">
-        <a className="wordmark" href="#top">
-          <b>{site.name}</b>
-          <span>{site.tagline}</span>
-        </a>
+        <Wordmark href="#top" write />
         <nav className="site-nav" aria-label="Main">
           {nav.map((n) => (
             <a key={n.href} href={n.href}>
@@ -23,9 +15,9 @@ export function Header() {
             </a>
           ))}
         </nav>
-        <a className="header-cta" href="#contact">
+        <SiteLink to="booking" className="header-link">
           Book a call ↗
-        </a>
+        </SiteLink>
       </div>
     </header>
   );
