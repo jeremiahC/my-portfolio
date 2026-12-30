@@ -3,8 +3,9 @@
 **Demo project.** Quoll Street Café is a fictional business, invented as a demo case study to show clients the **Custom Website** service. No real client, customer or review appears in it.
 
 Status: **draft, waiting for Jeremiah's approval** (merging the plan PR approves it).
-Folder: `demos/cafe-website/`. Design system: `ai/design-systems/cafe-website/`.
+Folder: `demos/cafe-website/`. Design system: `ai/design-systems/coffee-shop/`.
 There is no client to interview, so every answer below is Claude's pick. Change any of them in the PR.
+Updated 2026-12-30: the look now follows the four coffee shop references Jeremiah shared. What was taken from each is in `ai/design-systems/coffee-shop/references/README.md`.
 
 ## 1. Summary
 - **What it is:** a one-page website for a neighbourhood café with a kitchen, in the fictional suburb of Tarnbrook, Victoria.
@@ -17,35 +18,36 @@ There is no client to interview, so every answer below is Claude's pick. Change 
 
 ## 2. Brand
 - **Personality:** warm, quick-witted, unfussy.
-- **Theme:** the quoll, a small spotted Australian animal that is up before everyone else. Its pale spots on dark brown fur become the brand pattern.
+- **Theme:** the quoll, a small spotted Australian animal that is up before everyone else. Its pale spots on dark brown fur give the café its logo, and sit naturally with the cream and espresso palette.
 - **Name and logo:** wordmark "Quoll Street" in the display font, with three uneven spots after it. Drawn as SVG.
 - **Tone:** a friendly person behind the counter. Short, specific, a little dry. Never precious about coffee.
 
 ## 3. Design system
-Full values are in `ai/design-systems/cafe-website/tokens.json`; usage is in `components.md` and `notes.md`.
+The demo uses the shared **coffee shop** design system, so the next café or roaster can start from it too. Full values are in `ai/design-systems/coffee-shop/tokens.json`; usage is in `components.md` and `notes.md`. Only the logo, copy and photos belong to Quoll Street.
 
 | Part | Choice |
 | --- | --- |
-| Colours | Roast brown `#2A1A16` for text and dark bands, milk `#F6F7F2` ground, pale sage `#E4E9E1` second ground, egg-yolk yellow `#F2B705` as the one accent |
-| Fonts | Bricolage Grotesque (headlines), Instrument Sans (everything else) |
-| Type | Hero 44 to 104px, h2 32 to 48px, body 17px |
+| Colours | Cream `#F7EFE6` ground, deeper cream `#EDE1D3` second ground, espresso `#211713` for text and dark bands, roasted copper `#8A431C` as the one accent |
+| Fonts | Newsreader, a high-contrast serif, for headlines; Instrument Sans for everything else |
+| Type | Hero 48 to 92px, h2 32 to 48px, body 17px |
 | Spacing | 4px base, 4 to 128px |
-| Corners | 4px on photos and fields, pill on buttons |
-| Layout | Big left-aligned type, one wide photo per section at most, menu set like a printed list. No card grids. |
+| Corners | 12px on photos, 8px on fields, pill on buttons |
+| Layout | Photo-led: a big window-lit photo beside the headline, four dish photos, one dark story band, then the practical parts |
 
 ## 4. Site map and sections
-One page, plus a not-found page in the build. The order is promise, proof, offer, next step.
+One page, plus a not-found page in the build. The order is promise, offer, proof, next step.
 
 | # | Section | Job | What's in it |
 | --- | --- | --- | --- |
 | 0 | Demo bar | Honesty | "Demo project by JC Solutions. This café is fictional." |
-| 1 | Header | Orientation | Wordmark, Menu, Visit, "Book a table" text link. On phones the same links sit in one row, with no hidden menu. |
-| 2 | Hero | Promise | Headline, one line, live open or closed status, main button, wide food photo |
-| 3 | Made here | Proof | Three plain facts about how the food is made, set as large text beside one photo |
-| 4 | Menu | Offer | Breakfast, Lunch, Drinks; filters for vegetarian, vegan and gluten free |
-| 5 | Visit | Remove doubt | Hours table with today marked, address, simple drawn map, good-to-know answers |
-| 6 | Book a table | Next step | Date, people, time, name; confirmation on the same page |
-| 7 | Footer | Close | Address, hours, phone, demo note |
+| 1 | Header | Orientation | Wordmark, Menu, Our kitchen, Visit, "Book a table" text link. On phones the wordmark sits above the links, with no hidden menu. |
+| 2 | Hero | Promise | Headline with one copper word, one line, live open or closed status, main button; big photo of the room running to the right edge |
+| 3 | Favourites | Tempt | Four dishes with photo, name, one line and price |
+| 4 | Full menu | Offer | Breakfast, Lunch, Drinks as a printed-style list; filters for vegetarian, vegan and gluten free |
+| 5 | Our kitchen | Proof | Dark espresso band: three plain facts about how the food is made, beside one photo |
+| 6 | Visit | Remove doubt | Hours table with today marked, address, simple drawn map, good-to-know answers |
+| 7 | Book a table | Next step | Date, people, time, name; confirmation on the same page |
+| 8 | Footer | Close | Espresso ground: address, hours, phone, demo note |
 
 ### Behaviour
 - **Open status:** worked out from the hours table in the café's own time zone (Australia/Melbourne), whatever the visitor's zone. It reads "Open until 3 pm", "Opens at 7 am tomorrow" or "Closed today, opens Tuesday at 7 am". Without JavaScript the hours table still shows.
@@ -59,13 +61,21 @@ One page, plus a not-found page in the build. The order is promise, proof, offer
 **Demo bar:** Demo project by JC Solutions. Quoll Street Café is a fictional business.
 
 **Hero**
-- Headline: Breakfast, before you've decided on lunch.
+- Headline: Breakfast, before you've decided on lunch. ("Breakfast" in copper)
 - Lead: Eggs, good bread and proper coffee on Quoll Street. From 7 am Tuesday to Friday, 8 am on weekends.
 - Button: Book a table
 - Beside it: See the menu
 
-**Made here**
-- Heading: Most of it starts in our kitchen.
+**Favourites**
+- Heading: Start with these.
+- Folded eggs. Soft eggs, thick sourdough, our tomato relish. $17
+- Mushrooms on toast. White bean, thyme, plenty of pepper. $19
+- Rice bowl. Roast carrot, tahini, a lot of herbs. $19
+- Flat white. Two shots, and no lecture about them. $5
+- Link: See the full menu
+
+**Our kitchen**
+- Heading: Most of it starts here.
 - We bake the sourdough overnight, so the first loaf is out before the door opens.
 - We make the relish, the granola and the hot sauce ourselves.
 - The menu is short and changes with the season. If something runs out, it's off for the day.
@@ -121,18 +131,23 @@ The square brackets in the success line are filled in from the form.
 Real photos are the right choice for a real café. For this fictional one, use **generated stand-ins of food and the room, with no people or hands** (the design rules don't allow AI-generated people). Service: Nano Banana (Gemini), the same as the portfolio.
 
 Add this to every prompt:
-`Natural window light from the left, honest documentary food photography, 50mm lens, slightly imperfect plating with crumbs, dark brown timber and pale sage ceramics, one small touch of egg-yolk yellow, muted true-to-life colour. No people, no hands, no text, no logos, no steam effects, no glow, no heavy background blur.`
+`Warm low morning sun from the left casting soft leaf shadows, honest food and interior photography, 50mm lens, cream plaster walls, dark walnut timber, speckled stoneware, espresso brown and roasted copper tones, a little olive green from real plants. Slightly imperfect, with crumbs and used cutlery. No people, no hands, no text, no signs, no logos, no brand names, no flying splashes, no glow.`
 
 | File | Purpose | Ratio | Prompt |
 | --- | --- | --- | --- |
-| `hero-breakfast.webp` | Hero, sells the food | 16:9 | A café table from a low three-quarter angle: a plate of folded eggs on thick sourdough with tomato relish, a flat white in a pale sage cup, a folded newspaper, one empty chair behind, empty table space on the left third. |
-| `bread-bench.webp` | Made here, shows the work | 4:5 | A floured timber bench in a small café kitchen early in the morning, five dark-crusted sourdough loaves cooling on a wire rack, a dough scraper and a linen cloth beside them. |
-| `corner-room.webp` | Visit, helps people recognise it | 3:2 | A small corner café interior before opening: six dark timber tables, mismatched chairs, a wide front window with morning light, a pale sage tiled counter, a dog bowl by the door. |
+| `hero-room.webp` | Hero, sells the place | 5:4 | A small corner café just before opening: dark walnut tables and curved wooden chairs, a timber and stone counter with an espresso machine, black pendant lamps, a potted olive tree, long window light across a cream wall. |
+| `dish-eggs.webp` | Favourites | 4:5 | Folded eggs on thick sourdough with tomato relish on a speckled plate, three-quarter view, dark timber table. |
+| `dish-mushrooms.webp` | Favourites | 4:5 | Roasted mushrooms and white bean on toast with thyme on a speckled plate, three-quarter view, dark timber table. |
+| `dish-rice-bowl.webp` | Favourites | 4:5 | A stoneware bowl of rice, roast carrot, tahini and green herbs, three-quarter view, dark timber table. |
+| `drink-flat-white.webp` | Favourites | 4:5 | A flat white with simple latte art in a speckled stoneware cup and saucer, three-quarter view, dark timber table. |
+| `kitchen-bread.webp` | Our kitchen, shows the work | 3:2 | A floured walnut bench early in the morning, five dark-crusted sourdough loaves cooling on a wire rack, a dough scraper and a linen cloth beside them, deep shadows. |
+
+The four Favourites need the same angle, table and light, so generate them in one session. The dish names must match the menu below them.
 
 Drawn in code as SVG: wordmark and spots, street map, favicon, share image.
 
 ## 7. Asset checklist
-- [ ] Jeremiah: generate the three photos with the prompts above, or say if Claude should do it. Until then the mockup shows labelled placeholders at the right sizes.
+- [ ] Jeremiah: generate the six photos with the prompts above, or say if Claude should do it. Until then the mockup shows labelled placeholders at the right sizes.
 - [ ] Jeremiah: approve the name, the copy and the menu.
 - [ ] Jeremiah: the final portfolio address, for the "by JC Solutions" link. It isn't live yet.
 - [ ] Nothing is needed from a client.
@@ -140,7 +155,7 @@ Drawn in code as SVG: wordmark and spots, street map, favicon, share image.
 ## 8. Tech and deploy
 - **Mockup PR:** plain HTML, CSS and JS in `mockups/cafe-website-<date>/`, with every section and the working filters, open status and booking form.
 - **Build PR:** a Next.js app (App Router, TypeScript) in `demos/cafe-website/`, with the same layout as `site/`: `app/`, `components/` by atomic level, `content/`, `lib/`. `site/` isn't touched.
-- **Tokens:** generated from the design system. The three demos share one script, `demos/scripts/tokens.mjs`, which takes the design system's name.
+- **Tokens:** generated from the design system. The three demos share one script, `demos/scripts/tokens.mjs`, which takes the design system's name (`coffee-shop` here).
 - **No backend:** the form checks its fields and shows the confirmation in the browser. Nothing is sent or stored.
 - **Hosting later:** its own Vercel project with the root directory set to `demos/cafe-website`. Nothing is deployed until Jeremiah says so.
 - **Search:** the demo is set to `noindex` and has no business structured data, so a made-up café never shows up in Google as a real one. Page titles end in "(demo)".
@@ -153,7 +168,7 @@ Drawn in code as SVG: wordmark and spots, street map, favicon, share image.
 | Business name, suburb, address, hours, menu, prices | Fictional, final once approved |
 | All copy | Draft |
 | Phone (03) 5550 0142 | Placeholder. Chosen from a range believed to be reserved for fiction; check it against the ACMA list before the build. Shown as plain text, not a call link |
-| Three photos | Placeholder until generated; then generated stand-ins, listed as such in the README |
+| Six photos | Placeholder until generated; then generated stand-ins, listed as such in the README |
 | Logo, map, share image | Real, drawn for the demo |
 | Booking form | Demo only, sends nothing |
 | Link to JC Solutions | Placeholder until the portfolio is live |
@@ -186,6 +201,6 @@ This demo is shown in the portfolio's Work section as a case study: a Work card 
 
 ## 11. Open questions
 Each has a default, so none of them blocks approval.
-1. Who generates the photos? **Default:** Jeremiah, with the prompts above.
+1. Who generates the six photos? **Default:** Jeremiah, with the prompts above.
 2. Is Australia the right setting? **Default:** yes, because it's one of the portfolio's main markets.
 3. Where should the case study live? **Default:** its own page in the portfolio, such as `/work/cafe-website`, opened from the Work card.
