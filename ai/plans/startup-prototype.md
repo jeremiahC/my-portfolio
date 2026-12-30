@@ -1,6 +1,6 @@
 # Pedalhand: prototype plan
 
-**Demo project.** Pedalhand is a fictional startup, invented to show clients the **Idea to Prototype** service. The company, its mechanics and its prices are made up.
+**Demo project.** Pedalhand is a fictional startup, invented as a demo case study to show clients the **Idea to Prototype** service. The company, its mechanics and its prices are made up.
 
 Status: **draft, waiting for Jeremiah's approval** (merging the plan PR approves it).
 Folder: `demos/startup-prototype/`. Design system: `ai/design-systems/startup-prototype/`.
@@ -169,8 +169,33 @@ Square brackets here are filled in from the booking.
 | Payment, accounts, messages | Not included |
 | Ratings, reviews, rider numbers, investors | None, and none will be added |
 
-## 10. Open questions
+## 10. Case study
+This demo is shown in the portfolio's Work section as a case study: a Work card that opens its own page, with a link to try the demo.
+
+**Card:** Testing a bike repair app before building it. Label: "Demo case study · Idea to Prototype".
+
+**Page copy (draft, for approval)**
+1. **Note at the top:** This is a demo project for a fictional business, made to show how I work.
+2. **The problem:** A founder has an idea for mobile bike repairs and no safe way to find out if riders want it before paying for a full app.
+3. **The goal:** Give the founder something riders can tap through, so the big questions get answered early.
+4. **What I decided, and why:**
+   - Riders choose by symptom, not by part name, because most don't know what's broken.
+   - The full price shows before booking, to test whether that's enough for people to commit.
+   - Payment and accounts are left out, because they cost the most to build and don't help test the idea.
+5. **What I built:** screenshots of the finished build. What's wrong screen; time and mechanic screen; the desktop view with the test notes beside the phone. Button: Try the demo
+6. **How we'd measure it:** The share of testers who finish a booking without help.
+7. **What would come next with a real client:** Run it with about five riders, change what confuses them, then plan the first real version.
+8. **Last button:** Get a free estimate
+
+**Rules**
+- The words "demo" and "fictional" show on both the card and the page.
+- No results section, client quote or before-and-after numbers, because there was no client. "How we'd measure it" takes that place.
+- The plan, mockup and build PRs are the record behind the page. If the build changes a decision, the case study copy changes with it.
+
+**Where it's built:** the page lives in `site/`, so it gets its own PR after this demo's build PR is merged. All three case studies share one page template.
+
+## 11. Open questions
 Each has a default, so none of them blocks approval.
 1. Is a bike repair booking app the right idea to show? **Default:** yes. It's easy to grasp in seconds and has a clear problem.
 2. Should the founder's test questions show beside the phone? **Default:** yes. They show clients that a prototype is for learning, not just for looks.
-3. Should the portfolio's Work section link to this demo? **Default:** yes, in a separate small PR after the build is merged.
+3. Where should the case study live? **Default:** its own page in the portfolio, such as `/work/startup-prototype`, opened from the Work card.
