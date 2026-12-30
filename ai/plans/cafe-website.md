@@ -178,7 +178,7 @@ This demo is shown in the portfolio's Work section as a case study: a Work card 
 8. **Last button:** Get a free estimate
 
 **Rules**
-- The words "demo" and "fictional" show on both the card and the page.
+- The card always says "Demo case study", and the page says the business is fictional before anything else.
 - No results section, client quote or before-and-after numbers, because there was no client. "How we'd measure it" takes that place.
 - The plan, mockup and build PRs are the record behind the page. If the build changes a decision, the case study copy changes with it.
 
