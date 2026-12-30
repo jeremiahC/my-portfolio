@@ -1,6 +1,6 @@
 # Quoll Street Café: site plan
 
-**Demo project.** Quoll Street Café is a fictional business, invented to show clients the **Custom Website** service. No real client, customer or review appears in it.
+**Demo project.** Quoll Street Café is a fictional business, invented as a demo case study to show clients the **Custom Website** service. No real client, customer or review appears in it.
 
 Status: **draft, waiting for Jeremiah's approval** (merging the plan PR approves it).
 Folder: `demos/cafe-website/`. Design system: `ai/design-systems/cafe-website/`.
@@ -159,8 +159,33 @@ Drawn in code as SVG: wordmark and spots, street map, favicon, share image.
 | Link to JC Solutions | Placeholder until the portfolio is live |
 | Reviews, ratings, awards, customer numbers | None, and none will be added |
 
-## 10. Open questions
+## 10. Case study
+This demo is shown in the portfolio's Work section as a case study: a Work card that opens its own page, with a link to try the demo.
+
+**Card:** A café site that answers "are you open?" first. Label: "Demo case study · Custom Website".
+
+**Page copy (draft, for approval)**
+1. **Note at the top:** This is a demo project for a fictional business, made to show how I work.
+2. **The problem:** People nearby check a café on their phone and give up when they can't find the hours, the menu or a way to book.
+3. **The goal:** Get someone from "where should we eat?" to a booked table on one page.
+4. **What I decided, and why:**
+   - Open or closed comes first, worked out from the hours table, because it's the first thing people check.
+   - The menu is real text with prices and dietary filters, not a PDF, so it's easy to read on a phone and Google can read it on a real site.
+   - Booking takes four fields on the same page, so there's no new site to learn.
+5. **What I built:** screenshots of the finished build. Hero with open status on a phone; menu with a filter on; booking confirmation. Button: Try the demo
+6. **How we'd measure it:** Table bookings per week, counted in Google Analytics.
+7. **What would come next with a real client:** Connect the form to the café's booking system or inbox, use real photos, set up the Google business listing.
+8. **Last button:** Get a free estimate
+
+**Rules**
+- The words "demo" and "fictional" show on both the card and the page.
+- No results section, client quote or before-and-after numbers, because there was no client. "How we'd measure it" takes that place.
+- The plan, mockup and build PRs are the record behind the page. If the build changes a decision, the case study copy changes with it.
+
+**Where it's built:** the page lives in `site/`, so it gets its own PR after this demo's build PR is merged. All three case studies share one page template.
+
+## 11. Open questions
 Each has a default, so none of them blocks approval.
 1. Who generates the photos? **Default:** Jeremiah, with the prompts above.
 2. Is Australia the right setting? **Default:** yes, because it's one of the portfolio's main markets.
-3. Should the portfolio's Work section link to this demo? **Default:** yes, in a separate small PR after the build is merged.
+3. Where should the case study live? **Default:** its own page in the portfolio, such as `/work/cafe-website`, opened from the Work card.
