@@ -1,12 +1,13 @@
 # ai/: design harness
 
-Shared rules on top, one design system per site or industry below them, and the skill that ties them together.
+Shared rules on top, one design system per industry below them, and the skill that ties them together.
 
 | Path | What |
 | --- | --- |
 | `rules/design-rules.md` | Rules every build follows, whatever the industry |
 | `rules/coding-rules.md` | DRY, KISS and atomic design for the app (`site/`); basic HTML, CSS and JS for mock-ups |
 | `rules/checklist.md` | Checklist before anything ships |
+| `design-systems/` | One design system per industry, e.g. `coffee/`. The list and naming rules are in its [README](design-systems/README.md) |
 | `design-systems/portfolio/` | The first portfolio look (Dec 18), kept for reference: `tokens.json`, `components.md`, `notes.md`, `references/` |
 | `design-systems/portfolio-v2/` | The approved 2026-12-29 plan's design system (navy, white, orange), used by `mockups/portfolio-2026-12-29/` and read by `site/` |
 | `plans/` | Approved site plans, e.g. `plans/portfolio.md` |

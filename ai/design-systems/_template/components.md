@@ -1,4 +1,4 @@
-# [Industry or site]: components
+# [Industry]: components
 
 [One line on the look, e.g. "warm, hand-made, photo-led".] Values come from `tokens.json`.
 
