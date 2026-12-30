@@ -178,7 +178,7 @@ Each product starts with an Opening count, followed by a few weeks of changes th
 ## 11. Case study
 This demo is shown in the portfolio's Work section as a case study: a Work card that opens its own page, with a link to try the demo.
 
-**Card:** From a messy stock spreadsheet to a two-minute reorder. Label: "Demo case study · Custom Business App".
+**Card:** Replacing a messy stock spreadsheet with a clear reorder list. Label: "Demo case study · Custom Business App".
 
 **Page copy (draft, for approval)**
 1. **Note at the top:** This is a demo project for a fictional business, made to show how I work.
@@ -194,7 +194,7 @@ This demo is shown in the portfolio's Work section as a case study: a Work card 
 8. **Last button:** Get a free estimate
 
 **Rules**
-- The words "demo" and "fictional" show on both the card and the page.
+- The card always says "Demo case study", and the page says the business is fictional before anything else.
 - No results section, client quote or before-and-after numbers, because there was no client. "How we'd measure it" takes that place.
 - The plan, mockup and build PRs are the record behind the page. If the build changes a decision, the case study copy changes with it.
 
