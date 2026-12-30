@@ -8,3 +8,4 @@
 | Design system | [`ai/design-systems/inventory-app/`](../../ai/design-systems/inventory-app/) | Part of the plan |
 | Mockup | `mockups/inventory-app-<date>/` | Starts after the plan PR is merged |
 | Build | this folder | Starts after the mockup PR is merged |
+| Case study | Portfolio Work section, in `site/` | Its own PR after the build PR is merged |

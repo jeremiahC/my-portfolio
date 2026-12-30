@@ -1,6 +1,6 @@
 # Nib & Nettle stock system: app plan
 
-**Demo project.** Nib & Nettle is a fictional stationery shop, invented to show clients the **Custom Business App** service. The shop, suppliers, staff, products and numbers are made up.
+**Demo project.** Nib & Nettle is a fictional stationery shop, invented as a demo case study to show clients the **Custom Business App** service. The shop, suppliers, staff, products and numbers are made up.
 
 Status: **draft, waiting for Jeremiah's approval** (merging the plan PR approves it).
 Folder: `demos/inventory-app/`. Design system: `ai/design-systems/inventory-app/`.
@@ -175,8 +175,33 @@ Each product starts with an Opening count, followed by a few weeks of changes th
 | Logins, barcode scanning, till connection | Not included, listed as later |
 | Time or money saved, client quotes | None, and none will be added |
 
-## 11. Open questions
+## 11. Case study
+This demo is shown in the portfolio's Work section as a case study: a Work card that opens its own page, with a link to try the demo.
+
+**Card:** From a messy stock spreadsheet to a two-minute reorder. Label: "Demo case study · Custom Business App".
+
+**Page copy (draft, for approval)**
+1. **Note at the top:** This is a demo project for a fictional business, made to show how I work.
+2. **The problem:** A shop tracks stock in a spreadsheet that's always days behind, so best sellers run out and other lines get ordered twice.
+3. **The goal:** Show the owner what to reorder and have the order ready in a couple of minutes.
+4. **What I decided, and why:**
+   - Every stock change is recorded, so the owner can always see why a number moved.
+   - Items already on their way aren't suggested again, which stops double ordering.
+   - Phase one is five screens. Logins, barcode scanning and the till connection wait until the basics are in daily use.
+5. **What I built:** screenshots of the finished build. Today; Reorder grouped by supplier; a product with its history; Products on a phone. Button: Try the demo
+6. **How we'd measure it:** Number of products out of stock at any time.
+7. **What would come next with a real client:** Import the shop's own spreadsheet, add a shared database and staff logins, then barcode scanning.
+8. **Last button:** Get a free estimate
+
+**Rules**
+- The words "demo" and "fictional" show on both the card and the page.
+- No results section, client quote or before-and-after numbers, because there was no client. "How we'd measure it" takes that place.
+- The plan, mockup and build PRs are the record behind the page. If the build changes a decision, the case study copy changes with it.
+
+**Where it's built:** the page lives in `site/`, so it gets its own PR after this demo's build PR is merged. All three case studies share one page template.
+
+## 12. Open questions
 Each has a default, so none of them blocks approval.
 1. Is browser-only storage enough for a demo? **Default:** yes. It's free to run, private to each visitor and can't be filled with junk by strangers.
 2. Is a stationery shop the right example? **Default:** yes. It has many small items with packs and suppliers, which is where spreadsheets fail.
-3. Should the portfolio's Work section link to this demo? **Default:** yes, in a separate small PR after the build is merged.
+3. Where should the case study live? **Default:** its own page in the portfolio, such as `/work/inventory-app`, opened from the Work card.
