@@ -5,7 +5,7 @@
 Status: **approved** by Jeremiah on 2026-12-30 (PR #4). Mockup: `mockups/cafe-website-2026-12-30/`.
 Folder: `demos/cafe-website/`. Design system: `ai/design-systems/coffee/`.
 There is no client to interview, so every answer below is Claude's pick. Change any of them in the PR.
-Updated 2026-12-30: the look now follows the four coffee shop references Jeremiah shared. What was taken from each is in `ai/design-systems/coffee/references/README.md`.
+Updated 2026-12-30, after the first mockup: layout and hero copy moved much closer to the references, at Jeremiah's request. The look follows the four coffee shop references Jeremiah shared. What was taken from each is in `ai/design-systems/coffee/references/README.md`.
 
 ## 1. Summary
 - **What it is:** a one-page website for a neighbourhood café with a kitchen, in the fictional suburb of Tarnbrook, Victoria.
@@ -18,8 +18,8 @@ Updated 2026-12-30: the look now follows the four coffee shop references Jeremia
 
 ## 2. Brand
 - **Personality:** warm, quick-witted, unfussy.
-- **Theme:** the quoll, a small spotted Australian animal that is up before everyone else. Its pale spots on dark brown fur give the café its logo, and sit naturally with the cream and espresso palette.
-- **Name and logo:** wordmark "Quoll Street" in the display font, with three uneven spots after it. Drawn as SVG.
+- **Theme:** the quoll, a small spotted Australian animal that is up before everyone else. Its pale spots on dark brown fur sit naturally with the cream and espresso palette.
+- **Name and logo:** wordmark "QUOLL STREET" in spaced capitals with "CAFÉ" under it.
 - **Tone:** a friendly person behind the counter. Short, specific, a little dry. Never precious about coffee.
 
 ## 3. Design system
@@ -29,10 +29,10 @@ The demo uses the shared **coffee industry** design system, so the next café or
 | --- | --- |
 | Colours | Cream `#F7EFE6` ground, deeper cream `#EDE1D3` second ground, espresso `#211713` for text and dark bands, roasted copper `#8A431C` as the one accent |
 | Fonts | Newsreader, a high-contrast serif, for headlines; Instrument Sans for everything else |
-| Type | Hero 48 to 92px, h2 32 to 48px, body 17px |
+| Type | Hero 52 to 100px, h2 32 to 48px, body 17px |
 | Spacing | 4px base, 4 to 128px |
 | Corners | 12px on photos, 8px on fields, pill on buttons |
-| Layout | Photo-led: a big window-lit photo beside the headline, four dish photos, one dark story band, then the practical parts |
+| Layout | Photo-led: a full-width window-lit photo behind the headline, four dish photo cards, a three-panel story band, then the practical parts |
 
 ## 4. Site map and sections
 One page, plus a not-found page in the build. The order is promise, offer, proof, next step.
@@ -40,12 +40,12 @@ One page, plus a not-found page in the build. The order is promise, offer, proof
 | # | Section | Job | What's in it |
 | --- | --- | --- | --- |
 | 0 | Demo bar | Honesty | "Demo project by JC Solutions. This café is fictional." |
-| 1 | Header | Orientation | Wordmark, Menu, Our kitchen, Visit, "Book a table" text link. On phones the wordmark sits above the links, with no hidden menu. |
-| 2 | Hero | Promise | Headline with one copper word, one line, live open or closed status, main button; big photo of the room running to the right edge |
-| 3 | Favourites | Tempt | Four dishes with photo, name, one line and price |
-| 4 | Full menu | Offer | Breakfast, Lunch, Drinks as a printed-style list; filters for vegetarian, vegan and gluten free |
-| 5 | Our kitchen | Proof | Dark espresso band: three plain facts about how the food is made, beside one photo |
-| 6 | Visit | Remove doubt | Hours table with today marked, address, simple drawn map, good-to-know answers |
+| 1 | Header | Orientation | Wordmark, Menu, Our kitchen, Visit, "Book a table" button. See-through over the hero, solid after. On phones the wordmark sits above the links, with no hidden menu. |
+| 2 | Hero | Promise | Full-width room photo; headline with copper ending, one line, menu button, find us, three plain facts |
+| 3 | Favourites | Tempt | Four photo cards with label, name, one line and price |
+| 5 | Full menu | Offer | Breakfast, Lunch, Drinks as a printed-style list; filters for vegetarian, vegan and gluten free |
+| 4 | Our kitchen | Proof | Three panels: how the food is made, a photo, a short line on a sunlit wall. Four plain facts below |
+| 6 | Visit | Remove doubt | Hours table with today marked, live open or closed status, address, simple drawn map |
 | 7 | Book a table | Next step | Date, people, time, name; confirmation on the same page |
 | 8 | Footer | Close | Espresso ground: address, hours, phone, demo note |
 
@@ -54,33 +54,37 @@ One page, plus a not-found page in the build. The order is promise, offer, proof
 - **Menu filters:** toggle buttons. One result count is announced to screen readers. Dishes that don't match are removed from the list, and a category with none says so.
 - **Booking:** only offers dates in the next 30 days when the café is open, and half-hour times from opening to 1:30 pm. If today is chosen, past times are left out. Party size is 1 to 8; above 8 it says to call. Errors sit beside the field and keep what was typed.
 - **Confirmation:** repeats the date, time and party size, then says "This is a demo, so no table was booked and nothing was sent or saved."
-- **Motion:** sections rise gently once; the three logo spots land one after another on load. All off under reduced motion.
+- **Motion:** sections rise gently once. All off under reduced motion.
 
 ## 5. Copy (draft, for approval)
 
 **Demo bar:** Demo project by JC Solutions. Quoll Street Café is a fictional business.
 
 **Hero**
-- Headline: Breakfast, before you've decided on lunch. ("Breakfast" in copper)
-- Lead: Eggs, good bread and proper coffee on Quoll Street. From 7 am Tuesday to Friday, 8 am on weekends.
-- Button: Book a table
-- Beside it: See the menu
+- Label: Corner café • Tarnbrook
+- Headline: Worth getting up for. ("up for." in copper)
+- Lead: Folded eggs, our own sourdough and proper coffee, on the corner of Quoll Street.
+- Button: See our menu
+- Beside it: Find us
+- Facts: 7 am, doors open Tuesday to Friday. 14 dishes and drinks. Half the tables kept for walk-ins.
 
 **Favourites**
-- Heading: Start with these.
-- Folded eggs. Soft eggs, thick sourdough, our tomato relish. $17
-- Mushrooms on toast. White bean, thyme, plenty of pepper. $19
-- Rice bowl. Roast carrot, tahini, a lot of herbs. $19
-- Flat white. Two shots, and no lecture about them. $5
+- Heading: Morning favourites.
+- Line: A short menu that changes with the season. If something runs out, it's off for the day.
+- Folded eggs. Sourdough, tomato relish. $17
+- Mushrooms on toast. White bean, thyme, pepper. $19
+- Rice bowl. Roast carrot, tahini, herbs. $19
+- Flat white. Two shots, and no lecture. $5
 - Link: See the full menu
 
 **Our kitchen**
 - Heading: Most of it starts here.
 - We bake the sourdough overnight, so the first loaf is out before the door opens.
-- We make the relish, the granola and the hot sauce ourselves.
-- The menu is short and changes with the season. If something runs out, it's off for the day.
+- The relish, the granola and the hot sauce are ours too.
+- On the wall: Good bread, good eggs, good coffee. Up early, so you don't have to be.
+- Facts: Baked overnight. Made in our kitchen. Dogs welcome. Room for prams.
 
-**Menu heading:** What's on
+**Menu heading:** What's on.
 Note under the menu: Tell us about allergies when you order. Our kitchen handles nuts, dairy, eggs and wheat.
 
 | Breakfast (until 11:30) | Price | Tags |
@@ -113,9 +117,6 @@ V is vegetarian, VG is vegan, GF is gluten free. A VG dish also shows under the 
 - Address: 12 Quoll Street, Tarnbrook VIC (fictional)
 - Phone: (03) 5550 0142 (sample number, see section 9)
 - Hours: Monday closed. Tuesday to Friday 7 am to 3 pm. Saturday and Sunday 8 am to 3 pm. Kitchen closes at 2:30 pm.
-- Dogs? Yes, at the outside tables. There's a water bowl by the door.
-- Prams? Yes. The entrance is flat and there's room by the window.
-- No booking? Walk in. We keep half the tables free.
 
 **Book a table**
 - Heading: Save yourself a table.
@@ -135,7 +136,7 @@ Add this to every prompt:
 
 | File | Purpose | Ratio | Prompt |
 | --- | --- | --- | --- |
-| `hero-room.webp` | Hero, sells the place | 5:4 | A small corner café just before opening: dark walnut tables and curved wooden chairs, a timber and stone counter with an espresso machine, black pendant lamps, a potted olive tree, long window light across a cream wall. |
+| `hero-room.webp` | Hero, sells the place | 16:9 | The left 40 percent is a plain, sunlit cream wall, kept empty for the headline. On the right, a small corner café just before opening: dark walnut tables and curved wooden chairs, a timber and stone counter with an espresso machine, black pendant lamps, a potted olive tree, long window light across a cream wall. |
 | `dish-eggs.webp` | Favourites | 4:5 | Folded eggs on thick sourdough with tomato relish on a speckled plate, three-quarter view, dark timber table. |
 | `dish-mushrooms.webp` | Favourites | 4:5 | Roasted mushrooms and white bean on toast with thyme on a speckled plate, three-quarter view, dark timber table. |
 | `dish-rice-bowl.webp` | Favourites | 4:5 | A stoneware bowl of rice, roast carrot, tahini and green herbs, three-quarter view, dark timber table. |
@@ -144,7 +145,7 @@ Add this to every prompt:
 
 The four Favourites need the same angle, table and light, so generate them in one session. The dish names must match the menu below them.
 
-Drawn in code as SVG: wordmark and spots, street map, favicon, share image.
+Drawn in code as SVG: wordmark, street map, favicon, share image.
 
 ## 7. Asset checklist
 - [ ] Jeremiah: generate the six photos with the prompts above, or say if Claude should do it. Until then the mockup shows labelled placeholders at the right sizes.
@@ -177,17 +178,17 @@ Drawn in code as SVG: wordmark and spots, street map, favicon, share image.
 ## 10. Case study
 This demo is shown in the portfolio's Work section as a case study: a Work card that opens its own page, with a link to try the demo.
 
-**Card:** A café site that answers "are you open?" first. Label: "Demo case study · Custom Website".
+**Card:** A café site that sells the morning, then books the table. Label: "Demo case study · Custom Website".
 
 **Page copy (draft, for approval)**
 1. **Note at the top:** This is a demo project for a fictional business, made to show how I work.
 2. **The problem:** People nearby check a café on their phone and give up when they can't find the hours, the menu or a way to book.
 3. **The goal:** Get someone from "where should we eat?" to a booked table on one page.
 4. **What I decided, and why:**
-   - Open or closed comes first, worked out from the hours table, because it's the first thing people check.
+   - Open or closed is worked out live from the hours table, and the header button reaches booking from anywhere.
    - The menu is real text with prices and dietary filters, not a PDF, so it's easy to read on a phone and Google can read it on a real site.
    - Booking takes four fields on the same page, so there's no new site to learn.
-5. **What I built:** screenshots of the finished build. Hero with open status on a phone; menu with a filter on; booking confirmation. Button: Try the demo
+5. **What I built:** screenshots of the finished build. Hero on a phone; open status beside the hours; menu with a filter on; booking confirmation. Button: Try the demo
 6. **How we'd measure it:** Table bookings per week, counted in Google Analytics.
 7. **What would come next with a real client:** Connect the form to the café's booking system or inbox, use real photos, set up the Google business listing.
 8. **Last button:** Get a free estimate

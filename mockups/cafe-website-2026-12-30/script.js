@@ -126,6 +126,11 @@ $("again").addEventListener("click", () => {
 });
 form.hidden = false;
 
+// The header is see-through over the hero, solid after that
+const overHero = () => $("head").classList.toggle("over", scrollY < 60);
+overHero();
+addEventListener("scroll", overHero, { passive: true });
+
 // Sections rise once
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   document.documentElement.classList.add("motion");
